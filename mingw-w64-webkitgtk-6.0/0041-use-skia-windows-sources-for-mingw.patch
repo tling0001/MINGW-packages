@@ -1,14 +1,5 @@
 --- a/Source/ThirdParty/skia/CMakeLists.txt
 +++ b/Source/ThirdParty/skia/CMakeLists.txt
-@@ -1,7 +1,7 @@
- set_property(DIRECTORY . PROPERTY FOLDER "skia")
- 
- # Skia dependencies not used directly in WebKit.
--if (NOT WIN32 AND NOT PLAYSTATION)
-+if (NOT CMAKE_HOST_WIN32 AND NOT PLAYSTATION)
-     find_package(Freetype 2.9.0 REQUIRED)
-     find_package(Fontconfig 2.13.0 REQUIRED)
- endif ()
 @@ -175,6 +175,7 @@
      src/core/SkPaint.cpp
      src/core/SkPaintPriv.cpp
@@ -25,17 +16,7 @@
      src/core/SkStrikeCache.cpp
      src/core/SkStrikeSpec.cpp
      src/core/SkString.cpp
-@@ -811,7 +813,8 @@
-     modules/skcms/src/skcms_TransformSkx.cc
- )
- 
--if (WIN32)
-+if (CMAKE_HOST_WIN32)
-+    target_compile_definitions(Skia PRIVATE SK_BUILD_FOR_WIN)
-     target_sources(Skia PRIVATE
-         src/ports/SkFontHost_win.cpp
-         src/ports/SkFontMgr_win_dw.cpp
-@@ -991,7 +994,7 @@
+@@ -991,7 +993,7 @@
      -Wno-unused-parameter
  )
  
@@ -43,13 +24,3 @@
 +if (CMAKE_HOST_WIN32)
      WEBKIT_ADD_TARGET_CXX_FLAGS(Skia -Wno-unused-variable)
  endif ()
- 
-@@ -1082,7 +1085,7 @@
-     SK_ASSUME_WEBGL=0
- )
- 
--if (WIN32)
-+if (CMAKE_HOST_WIN32)
-     target_compile_definitions(Skia PRIVATE SK_TYPEFACE_FACTORY_DIRECTWRITE)
- else ()
-     target_compile_definitions(Skia PRIVATE SK_TYPEFACE_FACTORY_FREETYPE)
