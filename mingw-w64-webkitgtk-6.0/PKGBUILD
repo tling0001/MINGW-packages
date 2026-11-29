@@ -4,7 +4,7 @@ _realname=webkitgtk-6.0
 pkgbase=mingw-w64-${_realname}
 pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
 pkgver=2.54.2
-pkgrel=238
+pkgrel=239
 pkgdesc="Web content engine for GTK 4 (WebKitGTK API 6.0) (mingw-w64)"
 arch=('any')
 mingw_arch=('ucrt64' 'clang64' 'clangarm64')
@@ -106,7 +106,6 @@ source=("https://www.webkitgtk.org/releases/webkitgtk-${pkgver}.tar.xz"
         "0038-link-winsock-for-wtf.patch"
         "0039-use-winsock-byte-order-functions-on-windows.patch"
         "0040-fix-skia-inline-attributes-for-mingw.patch"
-        "0041-use-skia-windows-sources-for-mingw.patch"
         "0042-disable-skia-musttail-on-windows.patch"
         "0043-include-unix-file-descriptor-for-windows-gtk.patch"
         "0044-export-win32-handle-public-header.patch"
@@ -131,7 +130,7 @@ source=("https://www.webkitgtk.org/releases/webkitgtk-${pkgver}.tar.xz"
         "0069-guard-gbm-only-egl-image-path.patch"
         "0070-fix-windows-main-thread-shared-timer.patch"
         )
-sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 # WebKit's source tarball contains links that bsdtar cannot materialize on Windows.
 # Follow the extraction workaround used by mingw-w64-qemu.
@@ -191,7 +190,6 @@ prepare() {
     "${srcdir}/0038-link-winsock-for-wtf.patch" \
     "${srcdir}/0039-use-winsock-byte-order-functions-on-windows.patch" \
     "${srcdir}/0040-fix-skia-inline-attributes-for-mingw.patch" \
-    "${srcdir}/0041-use-skia-windows-sources-for-mingw.patch" \
     "${srcdir}/0042-disable-skia-musttail-on-windows.patch" \
     "${srcdir}/0043-include-unix-file-descriptor-for-windows-gtk.patch" \
     "${srcdir}/0044-export-win32-handle-public-header.patch" \
@@ -216,7 +214,7 @@ prepare() {
     "${srcdir}/0070-fix-windows-main-thread-shared-timer.patch" \
     ; do
     case "${patch_file}" in
-      *0025-*|*0027-*|*0030-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0041-*|*0067-*|*0068-*|*0069-*|*0070-*)
+      *0025-*|*0027-*|*0030-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0067-*|*0068-*|*0069-*|*0070-*)
         patch --fuzz=0 -d "${source_dir}" -Np1 -i "${patch_file}" || return 1
         ;;
       *)
