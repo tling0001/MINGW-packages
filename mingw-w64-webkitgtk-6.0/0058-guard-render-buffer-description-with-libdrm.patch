@@ -1,6 +1,6 @@
 --- a/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
 +++ b/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
-@@ -756,6 +756,8 @@
+@@ -756,7 +756,9 @@
              addEGLInfo(hardwareAccelerationObject);
      } else {
  #if PLATFORM(GTK)
@@ -8,4 +8,5 @@
          addTableRow(hardwareAccelerationObject, "Buffer format"_s, renderBufferDescription(request));
 +#endif // USE(LIBDRM)
  #endif
-     }
+     } 
+
