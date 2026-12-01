@@ -4,7 +4,7 @@ _realname=webkitgtk-6.0
 pkgbase=mingw-w64-${_realname}
 pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
 pkgver=2.54.2
-pkgrel=248
+pkgrel=249
 pkgdesc="Web content engine for GTK 4 (WebKitGTK API 6.0) (mingw-w64)"
 arch=('any')
 mingw_arch=('ucrt64' 'clang64' 'clangarm64')
@@ -65,17 +65,17 @@ optdepends=(
   "${MINGW_PACKAGE_PREFIX}-gst-plugins-good: additional multimedia codecs"
 )
 source=("https://www.webkitgtk.org/releases/webkitgtk-${pkgver}.tar.xz"
-        "0001-use-gtk-platform-sources-on-windows.patch"
+        "0095-windows-mapped-file-data-integration.patch"
         "0002-fix-glib-header-declarations.patch"
         "0003-fix-windows-gtk-wtf-posix-compatibility.patch"
-        "0004-add-win32-virtual-memory-support.patch"
-        "0005-fix-windows-gtk-posix-locale-and-cloexec.patch"
-        "0006-use-glib-for-portable-temporary-files.patch"
+        "0091-windows-filesystem-and-locale.patch"
+        
+        
         "0007-win32-unistd-extras.patch"
         "0008-win32-memory-footprint.patch"
-        "0009-link-psapi-for-windows-gtk.patch"
+        "0092-windows-wtf-platform-integration.patch"
         "0010-fix-windows-build-warning.patch"
-        "0011-guard-unix-vulkan-device-identification.patch"
+        "0096-windows-vulkan-platform-compatibility.patch"
         "0012-fix-mingw-arm64-unwind-flag.patch"
         "0013-use-windows-platform-for-angle.patch"
         "0014-fix-windows-perl-bindings-generation.patch"
@@ -84,53 +84,53 @@ source=("https://www.webkitgtk.org/releases/webkitgtk-${pkgver}.tar.xz"
         "0017-fix-mingw-profiler-support-fdopen.patch"
         "0018-fix-clangarm64-llint-coff-alignment.patch"
         "0019-fix-mingw-executable-allocator-process-id.patch"
-        "0020-windows-fnmatch-compatibility.patch"
+        "0093-windows-xdgmime-compatibility.patch"
         "0021-add-windows-wtf-threading-and-handles.patch"
-        "0022-use-windows-wtf-threading.patch"
+        
         "0023-fix-windows-inspector-resource-copy.patch"
-        "0024-add-windows-shared-memory-backend.patch"
+        "0098-windows-wtf-shared-memory-sources.patch"
         "0025-add-windows-named-pipe-ipc.patch"
-        "0025-windows-platformgtk-integration.patch"
+        
         "0027-add-windows-process-launcher.patch"
-        "0028-remove-unused-unix-includes.patch"
+        "0094-windows-webkit-protocol-render-buffer.patch"
         "0061-fix-windows-gtk4-print-operation.patch"
         "0062-fix-gtk4-init-check-call-site.patch"
-        "0063-fix-windows-gl-fence-fallback.patch"
+        
         "0030-add-windows-auxiliary-process-main.patch"
-        "0031-remove-stale-unix-includes.patch"
+        "0097-windows-accelerated-surface-compatibility.patch"
         "0032-use-glib-for-notification-icon-files.patch"
         "0033-stub-unix-fence-monitor-on-windows.patch"
         "0034-add-windows-placeholder-descriptor-coder.patch"
         "0035-guard-unix-desktop-portal-media-stream.patch"
-        "0037-guard-xdgmime-posix-mmap-includes.patch"
-        "0038-link-winsock-for-wtf.patch"
-        "0039-use-winsock-byte-order-functions-on-windows.patch"
+        
+        
+        
         "0040-fix-skia-inline-attributes-for-mingw.patch"
         "0042-disable-skia-musttail-on-windows.patch"
         "0043-include-unix-file-descriptor-for-windows-gtk.patch"
-        "0044-export-win32-handle-public-header.patch"
+        
         "0045-use-wtf-process-id-in-glib-media-session.patch"
         "0046-disable-gstreamer-gl-egl-on-windows.patch"
-        "0047-export-wtf-fnmatch-header.patch"
+        
         "0048-fix-skia-font-cache-platform-guard.patch"
         "0050-fix-vulkan-windows-gtk-support.patch"
-        "0051-fix-windows-gtk-network-and-vulkan-warnings.patch"
+        
         "0052-clean-clang-warnings.patch"
         "0054-use-generated-win32-handle-ipc-serializer.patch"
         "0056-clang64-windows-header-and-diagnostic-fixes.patch"
         "0057-fix-windows-gtk-api-cast-header.patch"
-        "0058-guard-render-buffer-description-with-libdrm.patch"
+        
         "0059-fix-gtk4-init-macro-overload.patch"
         "0060-fix-windows-sandbox-path-canonicalization.patch"
         "0064-fix-windows-ipc-event-semaphore-handle.patch"
         "0065-include-unix-file-descriptor-in-glib-coder.patch"
         "0066-fix-windows-jsc-crt-debug-header.patch"
-        "0067-add-windows-mapped-file-data.patch"
+        
         "0068-fix-static-angle-import-prototypes.patch"
         "0069-guard-gbm-only-egl-image-path.patch"
         "0070-fix-windows-main-thread-shared-timer.patch"
         )
-sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 # WebKit's source tarball contains links that bsdtar cannot materialize on Windows.
 # Follow the extraction workaround used by mingw-w64-qemu.
@@ -214,7 +214,7 @@ prepare() {
     "${srcdir}/0070-fix-windows-main-thread-shared-timer.patch" \
     ; do
     case "${patch_file}" in
-      *0001-*|*0025-*|*0027-*|*0030-*|*0045-*|*0052-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0067-*|*0068-*|*0069-*|*0070-*)
+      *0001-*|*0025-*|*0027-*|*0030-*|*0045-*|*0052-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0067-*|*0068-*|*0069-*|*0070-*|*0091-*|*0092-*|*0093-*|*0094-*|*0095-*|*0096-*|*0097-*|*0098-*)
         patch --fuzz=0 -d "${source_dir}" -Np1 -i "${patch_file}" || return 1
         ;;
       *)

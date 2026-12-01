@@ -1,3 +1,17 @@
+--- a/Source/WTF/wtf/PlatformGTK.cmake
++++ b/Source/WTF/wtf/PlatformGTK.cmake
+@@ -91,6 +91,10 @@
+     ZLIB::ZLIB
+ )
+ 
++if (WIN32)
++    list(APPEND WTF_LIBRARIES psapi)
++endif ()
++
+ if (ENABLE_JOURNALD_LOG)
+     list(APPEND WTF_LIBRARIES Journald::Journald)
+ endif ()
+
 diff --git a/Source/WTF/wtf/PlatformGTK.cmake b/Source/WTF/wtf/PlatformGTK.cmake
 index c45ffd1..9cb72ca 100644
 --- a/Source/WTF/wtf/PlatformGTK.cmake
@@ -62,3 +76,28 @@ index 8ad7388..a23c554 100644
      })
  #else // !OS(WINDOWS) || !CPU(X86_64)
  // FIXME (see rdar://72897291): Work around a Clang bug where __builtin_return_address()
+
+--- a/Source/WTF/wtf/PlatformGTK.cmake
++++ b/Source/WTF/wtf/PlatformGTK.cmake
+@@ -88,6 +88,10 @@
+     Threads::Threads
+     ZLIB::ZLIB
+ )
++
++if (WIN32)
++    list(APPEND WTF_LIBRARIES ws2_32)
++endif ()
+ 
+ if (ENABLE_JOURNALD_LOG)
+     list(APPEND WTF_LIBRARIES Journald::Journald)
+
+--- a/Source/WTF/wtf/PlatformGTK.cmake
++++ b/Source/WTF/wtf/PlatformGTK.cmake
+@@ -64,6 +64,7 @@
+ 
+ if (WIN32)
+     list(APPEND WTF_PUBLIC_HEADERS
++        Fnmatch.h
+         win/Win32Handle.h
+     )
+ endif ()
