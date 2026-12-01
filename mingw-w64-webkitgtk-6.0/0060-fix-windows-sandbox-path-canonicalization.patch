@@ -29,7 +29,7 @@
      std::unique_ptr<char, decltype(free)*> resolvedPath(realpath(path, nullptr), free);
      if (!resolvedPath) {
          if (errno == ENOENT)
-@@ -1438,12 +1460,13 @@
+@@ -1438,11 +1460,12 @@
          return false;
  
      std::unique_ptr<char, decltype(free)*> resolvedHomeDirectory(realpath(g_get_home_dir(), nullptr), free);
