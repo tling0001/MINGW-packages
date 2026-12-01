@@ -302,7 +302,7 @@
  
  namespace WTF::FileSystemImpl {
  
-@@ -38,2 +38,28 @@
+@@ -38,1 +38,28 @@
 -#endif
 +#elif OS(WINDOWS) && PLATFORM(GTK)
 +MappedFileData::MappedFileData(std::span<uint8_t> fileData)
@@ -331,7 +331,7 @@
 +    if (!m_fileData.empty())
 +        UnmapViewOfFile(m_fileData.data());
 +}
- #endif
++#endif
 
 --- a/Source/WTF/wtf/CurrentTime.cpp
 +++ b/Source/WTF/wtf/CurrentTime.cpp
