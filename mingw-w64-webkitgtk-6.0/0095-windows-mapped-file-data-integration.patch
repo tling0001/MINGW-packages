@@ -302,10 +302,8 @@
  
  namespace WTF::FileSystemImpl {
  
-@@ -35,4 +38,31 @@
- { }
- 
- MappedFileData::~MappedFileData() = default;
+@@ -38,1 +38,28 @@
+-#endif
 +#elif OS(WINDOWS) && PLATFORM(GTK)
 +MappedFileData::MappedFileData(std::span<uint8_t> fileData)
 +    : m_fileData(fileData)
