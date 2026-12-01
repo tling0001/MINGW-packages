@@ -187,16 +187,15 @@
  #endif
  
  namespace WTF {
-@@ -56,6 +56,11 @@
-     MappedFileData() = default;
-     WTF_EXPORT_PRIVATE ~MappedFileData();
- 
+@@ -57,2 +57,7 @@
+-    MappedFileData(MappedFileData&&) = default;
+-    MappedFileData& operator=(MappedFileData&&) = default;
 +#if OS(WINDOWS) && PLATFORM(GTK) && !HAVE(MMAP)
-+    MappedFileData(MappedFileData&&);
-+    MappedFileData& operator=(MappedFileData&&);
++    WTF_EXPORT_PRIVATE MappedFileData(MappedFileData&&);
++    WTF_EXPORT_PRIVATE MappedFileData& operator=(MappedFileData&&);
 +#else
-     MappedFileData(MappedFileData&&) = default;
-     MappedFileData& operator=(MappedFileData&&) = default;
++    MappedFileData(MappedFileData&&) = default;
++    MappedFileData& operator=(MappedFileData&&) = default;
 +#endif
  
 @@ -73,9 +75,15 @@
@@ -338,14 +337,9 @@
 
 --- a/Source/WTF/wtf/CurrentTime.cpp
 +++ b/Source/WTF/wtf/CurrentTime.cpp
-@@ -118,6 +118,6 @@ static double highResUpTime()
-         if (tickCount >= tickCountLast)
-             tickCountElapsed = (tickCount - tickCountLast);
-         else {
+@@ -121,1 +121,1 @@
 -            __int64 tickCountLarge = tickCount + 0x100000000I64;
 +            __int64 tickCountLarge = tickCount + 0x100000000ULL;
-             tickCountElapsed = tickCountLarge - tickCountLast;
-         }
 --- a/Source/WTF/wtf/FileHandle.h
 +++ b/Source/WTF/wtf/FileHandle.h
 @@ -34,5 +34,5 @@
@@ -434,18 +428,6 @@
  #include "pas_log.h"
  #include "pas_utils.h"
 
-diff --git a/Source/WTF/wtf/MappedFileData.h b/Source/WTF/wtf/MappedFileData.h
---- a/Source/WTF/wtf/MappedFileData.h
-+++ b/Source/WTF/wtf/MappedFileData.h
-@@ -57,6 +57,6 @@
- #if OS(WINDOWS) && PLATFORM(GTK) && !HAVE(MMAP)
--    MappedFileData(MappedFileData&&);
--    MappedFileData& operator=(MappedFileData&&);
-+    WTF_EXPORT_PRIVATE MappedFileData(MappedFileData&&);
-+    WTF_EXPORT_PRIVATE MappedFileData& operator=(MappedFileData&&);
- #else
-     MappedFileData(MappedFileData&&) = default;
-     MappedFileData& operator=(MappedFileData&&) = default;
 diff --git a/Source/WTF/wtf/win/MappedFileDataWin.cpp b/Source/WTF/wtf/win/MappedFileDataWin.cpp
 new file mode 100644
 --- /dev/null
