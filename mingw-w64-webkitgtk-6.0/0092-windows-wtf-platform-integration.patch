@@ -50,12 +50,15 @@ index c45ffd1..9cb72ca 100644
  list(APPEND WTF_PUBLIC_HEADERS
      PlatformEnableGlib.h
  
-@@ -62,6 +77,10 @@ list(APPEND WTF_PUBLIC_HEADERS
+@@ -62,6 +77,12 @@ list(APPEND WTF_PUBLIC_HEADERS
      unix/UnixFileDescriptor.h
  )
  
 +if (WIN32)
-+    list(APPEND WTF_PUBLIC_HEADERS win/Win32Handle.h)
++    list(APPEND WTF_PUBLIC_HEADERS
++        Fnmatch.h
++        win/Win32Handle.h
++    )
 +endif ()
 +
  if (CMAKE_SYSTEM_NAME MATCHES "Linux")
@@ -90,14 +93,3 @@ index 8ad7388..a23c554 100644
  
  if (ENABLE_JOURNALD_LOG)
      list(APPEND WTF_LIBRARIES Journald::Journald)
-
---- a/Source/WTF/wtf/PlatformGTK.cmake
-+++ b/Source/WTF/wtf/PlatformGTK.cmake
-@@ -64,6 +64,7 @@
- 
- if (WIN32)
-     list(APPEND WTF_PUBLIC_HEADERS
-+        Fnmatch.h
-         win/Win32Handle.h
-     )
- endif ()
