@@ -60,7 +60,7 @@ index c45ffd1..9cb72ca 100644
 +        win/Win32Handle.h
 +    )
 +endif ()
-+
+ 
  if (CMAKE_SYSTEM_NAME MATCHES "Linux")
      list(APPEND WTF_SOURCES
          linux/CurrentProcessMemoryStatus.cpp
