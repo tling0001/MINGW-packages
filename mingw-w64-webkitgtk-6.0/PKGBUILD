@@ -1,4 +1,5 @@
 # Maintainer: tling0001
+# Windows compatibility changes are grouped by subsystem to keep patch ordering and maintenance manageable.
 
 _realname=webkitgtk-6.0
 pkgbase=mingw-w64-${_realname}
