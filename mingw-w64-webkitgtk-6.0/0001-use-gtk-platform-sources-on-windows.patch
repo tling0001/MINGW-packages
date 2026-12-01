@@ -47,6 +47,8 @@
 +        target_sources(Skia PRIVATE src/ports/SkOSFile_posix.cpp)
 +    endif ()
      target_link_libraries(Skia PRIVATE Freetype::Freetype)
+ 
+     if (ANDROID)
 @@ -1082,7 +1088,7 @@
      SK_ASSUME_WEBGL=0
  )
