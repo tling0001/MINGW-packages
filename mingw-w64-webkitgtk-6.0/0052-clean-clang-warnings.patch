@@ -17,7 +17,7 @@
          source->receiveError(jsDOMGlobalObject, jsException);
 --- a/Source/WebCore/fileapi/FileReaderLoader.cpp
 +++ b/Source/WebCore/fileapi/FileReaderLoader.cpp
-@@ -124,7 +124,7 @@
+@@ -124,8 +124,8 @@
          auto loader = ThreadableLoader::create(*scriptExecutionContext, *this, WTF::move(request), options);
          if (!loader)
              return;
