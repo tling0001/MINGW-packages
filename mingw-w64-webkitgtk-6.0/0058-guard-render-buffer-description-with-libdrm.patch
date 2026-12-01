@@ -1,6 +1,6 @@
 --- a/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
 +++ b/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
-@@ -758,6 +758,8 @@
+@@ -756,6 +756,8 @@
              addEGLInfo(hardwareAccelerationObject);
      } else {
  #if PLATFORM(GTK)
