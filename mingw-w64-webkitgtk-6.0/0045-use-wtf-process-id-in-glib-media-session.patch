@@ -8,7 +8,7 @@
  #include <wtf/text/MakeString.h>
  
  namespace WebCore {
-@@ -246,6 +247,6 @@
+@@ -247,6 +248,6 @@
      }
  
      const auto& applicationID = getApplicationID();
