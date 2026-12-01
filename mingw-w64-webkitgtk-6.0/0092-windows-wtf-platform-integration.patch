@@ -50,7 +50,7 @@ index c45ffd1..9cb72ca 100644
  list(APPEND WTF_PUBLIC_HEADERS
      PlatformEnableGlib.h
  
-@@ -62,6 +77,12 @@ list(APPEND WTF_PUBLIC_HEADERS
+@@ -62,7 +77,13 @@ list(APPEND WTF_PUBLIC_HEADERS
      unix/UnixFileDescriptor.h
  )
  
