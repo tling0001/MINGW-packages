@@ -29,7 +29,7 @@
      std::unique_ptr<char, decltype(free)*> resolvedPath(realpath(path, nullptr), free);
      if (!resolvedPath) {
          if (errno == ENOENT)
-@@ -1438,12 +1460,13 @@
+@@ -1438,13 +1460,14 @@
          return false;
  
      std::unique_ptr<char, decltype(free)*> resolvedHomeDirectory(realpath(g_get_home_dir(), nullptr), free);
@@ -42,5 +42,7 @@
      return strcmp(resolvedPath.get(), resolvedHomeDirectory.get());
 +#endif
  }
- IGNORE_CLANG_WARNINGS_END 
+ IGNORE_CLANG_WARNINGS_END
+ 
+ static bool pathIsBlocked(const char* path)
 
