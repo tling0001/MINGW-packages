@@ -160,13 +160,14 @@
  #include <wtf/PrintStream.h>
 --- a/Source/ThirdParty/xdgmime/CMakeLists.txt
 +++ b/Source/ThirdParty/xdgmime/CMakeLists.txt
-@@ -3,4 +3,5 @@
+@@ -3,6 +3,7 @@
  set(XDGMIME_INCLUDE_DIRECTORIES
-    "${XDGMIME_DIR}/src"
-    "${CMAKE_BINARY_DIR}"
+     "${XDGMIME_DIR}/src"
+     "${CMAKE_BINARY_DIR}"
 +    "${WTF_DIR}"
  )
-
+ 
+ set(XDGMIME_SOURCES
 --- a/Source/ThirdParty/xdgmime/src/xdgmime.c
 +++ b/Source/ThirdParty/xdgmime/src/xdgmime.c
 @@ -41,7 +41,6 @@
