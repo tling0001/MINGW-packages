@@ -94,8 +94,7 @@
  #define	FALSE	(0)
 --- a/Source/ThirdParty/xdgmime/src/xdgmimecache.c
 +++ b/Source/ThirdParty/xdgmime/src/xdgmimecache.c
-@@ -31,17 +31,23 @@
- #include <stdio.h>
+@@ -32,18 +32,24 @@
  #include <stdlib.h>
  #include <string.h>
  
@@ -121,12 +120,25 @@
 -#warning Building xdgmime without MMAP support. Binary "mime.cache" files will not be used.
 +/* mmap is unavailable on this platform; the non-cache MIME lookup path is used. */
  #endif
-@@ -105 +111 @@
+ 
+@@ -102,7 +108,7 @@
+ 
+   if (cache->ref_count == 0)
+     {
 -#ifdef HAVE_MMAP
 +#if HAVE_MMAP
-@@ -117 +123 @@
+       munmap (cache->buffer, cache->size);
+ #endif
+       free (cache);
+@@ -114,7 +120,7 @@
+ {
+   XdgMimeCache *cache = NULL;
+ 
 -#ifdef HAVE_MMAP
 +#if HAVE_MMAP
+   int fd = -1;
+   struct stat st;
+   char *buffer = NULL;
 
 --- a/Source/ThirdParty/xdgmime/src/xdgmimeglob.c
 +++ b/Source/ThirdParty/xdgmime/src/xdgmimeglob.c
