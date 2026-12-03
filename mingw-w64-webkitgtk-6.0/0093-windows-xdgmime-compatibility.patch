@@ -162,8 +162,8 @@
 +++ b/Source/ThirdParty/xdgmime/CMakeLists.txt
 @@ -3,4 +3,5 @@
  set(XDGMIME_INCLUDE_DIRECTORIES
-     "${XDGMIME_DIR}/src"
-     "${CMAKE_BINARY_DIR}"
+    "${XDGMIME_DIR}/src"
+    "${CMAKE_BINARY_DIR}"
 +    "${WTF_DIR}"
  )
 
