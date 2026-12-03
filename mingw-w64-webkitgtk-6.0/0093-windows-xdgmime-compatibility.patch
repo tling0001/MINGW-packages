@@ -121,6 +121,7 @@
 +/* mmap is unavailable on this platform; the non-cache MIME lookup path is used. */
  #endif
  
+ #include <sys/stat.h>
 @@ -102,7 +108,7 @@
  
    if (cache->ref_count == 0)
