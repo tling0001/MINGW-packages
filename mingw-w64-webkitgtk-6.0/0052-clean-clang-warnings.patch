@@ -17,31 +17,17 @@
          source->receiveError(jsDOMGlobalObject, jsException);
 --- a/Source/WebCore/fileapi/FileReaderLoader.cpp
 +++ b/Source/WebCore/fileapi/FileReaderLoader.cpp
-@@ -124,7 +124,7 @@
-         auto loader = ThreadableLoader::create(*scriptExecutionContext, *this, WTF::move(request), options);
-         if (!loader)
-             return;
+@@ -127,1 +127,1 @@
 -        std::exchange(m_loader, loader);
 +        (void)std::exchange(m_loader, loader);
-     } else
-         ThreadableLoader::loadResourceSynchronously(*scriptExecutionContext, WTF::move(request), *this, options);
- } 
 
 --- a/Source/WebCore/platform/graphics/texmap/coordinated/CoordinatedPlatformLayerBufferVideo.cpp
 +++ b/Source/WebCore/platform/graphics/texmap/coordinated/CoordinatedPlatformLayerBufferVideo.cpp
-@@ -103,13 +103,15 @@
- }
- #endif
- 
- std::unique_ptr<CoordinatedPlatformLayerBuffer> CoordinatedPlatformLayerBufferVideo::createBufferIfNeeded(bool gstGLEnabled)
- {
-     const auto& sample = m_videoFrame->sample();
+@@ -109,2 +109,4 @@
 +#if USE(GBM) || USE(GSTREAMER_GL)
      auto buffer = gst_sample_get_buffer(sample.get());
      auto memory = gst_buffer_peek_memory(buffer, 0);
 +#endif
- 
- #if USE(GBM)
      if (gst_is_fd_memory(memory) && m_videoDecoderPlatform && *m_videoDecoderPlatform == GstVideoDecoderPlatform::Qualcomm) {
          // The buffers produced by the Qualcomm decoder contain a single GstMemory which stores the
          // GBM FD pointing to the decoded frame. The frame format is YUV (NV12). As this is stored
