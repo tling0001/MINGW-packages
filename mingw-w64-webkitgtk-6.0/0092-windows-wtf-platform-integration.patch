@@ -1,22 +1,6 @@
 --- a/Source/WTF/wtf/PlatformGTK.cmake
 +++ b/Source/WTF/wtf/PlatformGTK.cmake
-@@ -91,6 +91,10 @@
-     ZLIB::ZLIB
- )
- 
-+if (WIN32)
-+    list(APPEND WTF_LIBRARIES psapi)
-+endif ()
-+
- if (ENABLE_JOURNALD_LOG)
-     list(APPEND WTF_LIBRARIES Journald::Journald)
- endif ()
-
-diff --git a/Source/WTF/wtf/PlatformGTK.cmake b/Source/WTF/wtf/PlatformGTK.cmake
-index c45ffd1..9cb72ca 100644
---- a/Source/WTF/wtf/PlatformGTK.cmake
-+++ b/Source/WTF/wtf/PlatformGTK.cmake
-@@ -21,9 +21,7 @@ list(APPEND WTF_SOURCES
+@@ -21,9 +21,7 @@
      posix/CPUTimePOSIX.cpp
      posix/FileHandlePOSIX.cpp
      posix/FileSystemPOSIX.cpp
@@ -26,7 +10,7 @@ index c45ffd1..9cb72ca 100644
  
      text/unix/TextBreakIteratorInternalICUUnix.cpp
  
-@@ -32,6 +30,23 @@ list(APPEND WTF_SOURCES
+@@ -32,6 +30,23 @@
      unix/UniStdExtrasUnix.cpp
  )
  
@@ -50,7 +34,7 @@ index c45ffd1..9cb72ca 100644
  list(APPEND WTF_PUBLIC_HEADERS
      PlatformEnableGlib.h
  
-@@ -62,7 +77,13 @@ list(APPEND WTF_PUBLIC_HEADERS
+@@ -62,6 +77,13 @@
      unix/UnixFileDescriptor.h
  )
  
@@ -60,10 +44,22 @@ index c45ffd1..9cb72ca 100644
 +        win/Win32Handle.h
 +    )
 +endif ()
- 
++
  if (CMAKE_SYSTEM_NAME MATCHES "Linux")
      list(APPEND WTF_SOURCES
          linux/CurrentProcessMemoryStatus.cpp
+@@ -89,6 +111,10 @@
+     ZLIB::ZLIB
+ )
+ 
++if (WIN32)
++    list(APPEND WTF_LIBRARIES psapi ws2_32)
++endif ()
++
+ if (ENABLE_JOURNALD_LOG)
+     list(APPEND WTF_LIBRARIES Journald::Journald)
+ endif ()
+
 diff --git a/Source/JavaScriptCore/interpreter/CallFrame.h b/Source/JavaScriptCore/interpreter/CallFrame.h
 index 8ad7388..a23c554 100644
 --- a/Source/JavaScriptCore/interpreter/CallFrame.h
@@ -80,16 +76,3 @@ index 8ad7388..a23c554 100644
  #else // !OS(WINDOWS) || !CPU(X86_64)
  // FIXME (see rdar://72897291): Work around a Clang bug where __builtin_return_address()
 
---- a/Source/WTF/wtf/PlatformGTK.cmake
-+++ b/Source/WTF/wtf/PlatformGTK.cmake
-@@ -88,6 +88,10 @@
-     Threads::Threads
-     ZLIB::ZLIB
- )
-+
-+if (WIN32)
-+    list(APPEND WTF_LIBRARIES ws2_32)
-+endif ()
- 
- if (ENABLE_JOURNALD_LOG)
-     list(APPEND WTF_LIBRARIES Journald::Journald)
