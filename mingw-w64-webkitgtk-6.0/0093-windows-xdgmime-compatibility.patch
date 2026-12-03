@@ -94,15 +94,40 @@
  #define	FALSE	(0)
 --- a/Source/ThirdParty/xdgmime/src/xdgmimecache.c
 +++ b/Source/ThirdParty/xdgmime/src/xdgmimecache.c
-@@ -35,7 +35,7 @@
+@@ -31,17 +31,23 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#if HAVE_MMAP
  #include <fcntl.h>
  #include <unistd.h>
  #include <errno.h>
 -#include <fnmatch.h>
++#endif
 +#include <wtf/Fnmatch.h>
  #include <assert.h>
  
++#if defined(_WIN32)
++#include <winsock2.h>
++#else
  #include <netinet/in.h> /* for ntohl/ntohs */
++#endif
+ 
+-#ifdef HAVE_MMAP
++#if HAVE_MMAP
+ #include <sys/mman.h>
+ #else
+-#warning Building xdgmime without MMAP support. Binary "mime.cache" files will not be used.
++/* mmap is unavailable on this platform; the non-cache MIME lookup path is used. */
+ #endif
+@@ -105 +111 @@
+-#ifdef HAVE_MMAP
++#if HAVE_MMAP
+@@ -117 +123 @@
+-#ifdef HAVE_MMAP
++#if HAVE_MMAP
+
 --- a/Source/ThirdParty/xdgmime/src/xdgmimeglob.c
 +++ b/Source/ThirdParty/xdgmime/src/xdgmimeglob.c
 @@ -35,7 +35,7 @@
@@ -188,46 +213,3 @@
  #include "xdgmime.h"
  typedef struct XdgMimeMagic XdgMimeMagic;
  
---- a/Source/ThirdParty/xdgmime/src/xdgmimecache.c
-+++ b/Source/ThirdParty/xdgmime/src/xdgmimecache.c
-@@ -32,9 +32,11 @@
- #include <stdlib.h>
- #include <string.h>
- 
-+#if HAVE_MMAP
- #include <fcntl.h>
- #include <unistd.h>
- #include <errno.h>
-+#endif
- #include <wtf/Fnmatch.h>
- #include <assert.h>
- 
-@@ -43,5 +45,5 @@
--#ifdef HAVE_MMAP
-+#if HAVE_MMAP
- #include <sys/mman.h>
- #else
--#warning Building xdgmime without MMAP support. Binary "mime.cache" files will not be used.
-+/* mmap is unavailable on this platform; the non-cache MIME lookup path is used. */
- #endif
-@@ -105 +107 @@
--#ifdef HAVE_MMAP
-+#if HAVE_MMAP
-@@ -117 +119 @@
--#ifdef HAVE_MMAP
-+#if HAVE_MMAP
-
---- a/Source/ThirdParty/xdgmime/src/xdgmimecache.c
-+++ b/Source/ThirdParty/xdgmime/src/xdgmimecache.c
-@@ -38,7 +38,11 @@
- #include <wtf/Fnmatch.h>
- #include <assert.h>
- 
-+#if defined(_WIN32)
-+#include <winsock2.h>
-+#else
- #include <netinet/in.h> /* for ntohl/ntohs */
-+#endif
- 
- #if HAVE_MMAP
- #include <sys/mman.h>
