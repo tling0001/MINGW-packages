@@ -5,7 +5,7 @@ _realname=webkitgtk-6.0
 pkgbase=mingw-w64-${_realname}
 pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
 pkgver=2.54.2
-pkgrel=260
+pkgrel=261
 pkgdesc="Web content engine for GTK 4 (WebKitGTK API 6.0) (mingw-w64)"
 arch=('any')
 mingw_arch=('ucrt64' 'clang64' 'clangarm64')
@@ -130,8 +130,9 @@ source=("https://www.webkitgtk.org/releases/webkitgtk-${pkgver}.tar.xz"
         "0068-fix-static-angle-import-prototypes.patch"
         "0069-guard-gbm-only-egl-image-path.patch"
         "0070-fix-windows-main-thread-shared-timer.patch"
+        "0071-fix-skia-win-build-definition.patch"
         )
-sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 # WebKit's source tarball contains links that bsdtar cannot materialize on Windows.
 # Follow the extraction workaround used by mingw-w64-qemu.
@@ -200,9 +201,10 @@ prepare() {
     "${srcdir}/0068-fix-static-angle-import-prototypes.patch" \
     "${srcdir}/0069-guard-gbm-only-egl-image-path.patch" \
     "${srcdir}/0070-fix-windows-main-thread-shared-timer.patch" \
+    "${srcdir}/0071-fix-skia-win-build-definition.patch" \
     ; do
     case "${patch_file}" in
-      *0001-*|*0025-*|*0027-*|*0030-*|*0045-*|*0052-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0067-*|*0068-*|*0069-*|*0070-*|*0091-*|*0092-*|*0093-*|*0094-*|*0095-*|*0096-*|*0097-*|*0098-*)
+      *0001-*|*0025-*|*0027-*|*0030-*|*0045-*|*0052-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0067-*|*0068-*|*0069-*|*0070-*|*0071-*|*0091-*|*0092-*|*0093-*|*0094-*|*0095-*|*0096-*|*0097-*|*0098-*)
         patch --fuzz=0 -d "${source_dir}" -Np1 -i "${patch_file}" || return 1
         ;;
       *)
