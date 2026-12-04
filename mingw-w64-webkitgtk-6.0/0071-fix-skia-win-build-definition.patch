@@ -1,8 +1,9 @@
 --- a/Source/ThirdParty/skia/CMakeLists.txt
 +++ b/Source/ThirdParty/skia/CMakeLists.txt
-@@ -1085,4 +1085,5 @@
- if (WIN32)
+@@ -1179,3 +1179,6 @@
+ endif ()
+ 
+ add_library(Skia::Skia ALIAS Skia)
++if (WIN32)
 +    target_compile_definitions(Skia PUBLIC SK_BUILD_FOR_WIN)
-     target_compile_definitions(Skia PRIVATE SK_TYPEFACE_FACTORY_DIRECTWRITE)
- else ()
-     target_compile_definitions(Skia PRIVATE SK_TYPEFACE_FACTORY_FREETYPE)
++endif ()
