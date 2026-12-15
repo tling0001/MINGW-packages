@@ -1,19 +1,16 @@
 --- a/Source/WebKit/PlatformGTK.cmake
 +++ b/Source/WebKit/PlatformGTK.cmake
-@@ -277,6 +277,10 @@
- list(APPEND WebKit_PRIVATE_INCLUDE_DIRECTORIES
-     ${WEBKIT_DIR}/Platform/IPC
+@@ -285,6 +285,10 @@
+     "${WebKitGTK_DERIVED_SOURCES_DIR}"
  )
  
 +if (WIN32)
 +    list(APPEND WebKit_SOURCES ${WEBKIT_DIR}/Platform/Module.cpp)
 +endif ()
 +
- list(APPEND WebKit_MESSAGES_IN_FILES
-     UIProcess/ViewGestureController
---- a/Source/WebKit/PlatformGTK.cmake
-+++ b/Source/WebKit/PlatformGTK.cmake
-@@ -515,12 +519,9 @@
+ list(APPEND WebKit_PRIVATE_INCLUDE_DIRECTORIES
+     "${JavaScriptCoreGLib_DERIVED_SOURCES_DIR}/jsc"
+@@ -515,12 +519,6 @@
  
  # Commands for building the built-in injected bundle.
  add_library(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle MODULE "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitInjectedBundleMain.cpp")
@@ -25,10 +22,16 @@
 -)
  WEBKIT_ADD_PREFIX_HEADER(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle WebKitPrefix.h PREFIX_LANGUAGES CXX)
  target_link_libraries(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle WebKit)
+ 
 --- a/Source/WebKit/CMakeLists.txt
 +++ b/Source/WebKit/CMakeLists.txt
-@@ -1453,3 +1453,7 @@
+@@ -1453,6 +1453,9 @@
+     DIRS DerivedSources)
+ 
  WEBKIT_FRAMEWORK(WebKit)
 +if (WIN32)
 +    set_target_properties(WebKit PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 +endif ()
+ if (USE_APPLE_INTERNAL_SDK)
+     WEBKIT_TARGET_USE_PGO(WebKit PROFILE WebKit)
+ endif ()
