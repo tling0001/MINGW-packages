@@ -1,6 +1,6 @@
 --- a/Source/WebKit/PlatformGTK.cmake
 +++ b/Source/WebKit/PlatformGTK.cmake
-@@ -285,6 +285,10 @@
+@@ -295,6 +295,10 @@
      "${WebKitGTK_DERIVED_SOURCES_DIR}"
  )
  
@@ -10,7 +10,8 @@
 +
  list(APPEND WebKit_PRIVATE_INCLUDE_DIRECTORIES
      "${JavaScriptCoreGLib_DERIVED_SOURCES_DIR}/jsc"
-@@ -515,12 +519,6 @@
+ )
+@@ -525,12 +529,6 @@
  
  # Commands for building the built-in injected bundle.
  add_library(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle MODULE "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitInjectedBundleMain.cpp")
