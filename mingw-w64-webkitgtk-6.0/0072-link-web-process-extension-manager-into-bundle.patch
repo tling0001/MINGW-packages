@@ -1,14 +1,34 @@
 --- a/Source/WebKit/PlatformGTK.cmake
 +++ b/Source/WebKit/PlatformGTK.cmake
-@@ -515,6 +515,12 @@
+@@ -277,6 +277,10 @@
+ list(APPEND WebKit_PRIVATE_INCLUDE_DIRECTORIES
+     ${WEBKIT_DIR}/Platform/IPC
+ )
+ 
++if (WIN32)
++    list(APPEND WebKit_SOURCES ${WEBKIT_DIR}/Platform/Module.cpp)
++endif ()
++
+ list(APPEND WebKit_MESSAGES_IN_FILES
+     UIProcess/ViewGestureController
+--- a/Source/WebKit/PlatformGTK.cmake
++++ b/Source/WebKit/PlatformGTK.cmake
+@@ -515,12 +519,9 @@
  
  # Commands for building the built-in injected bundle.
  add_library(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle MODULE "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitInjectedBundleMain.cpp")
-+target_sources(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle PRIVATE
-+    "${WEBKIT_DIR}/Platform/Module.cpp"
-+    "${WEBKIT_DIR}/Platform/glib/ModuleGlib.cpp"
-+    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitWebProcessExtension.cpp"
-+    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebProcessExtensionManager.cpp"
-+)
+-target_sources(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle PRIVATE
+-    "${WEBKIT_DIR}/Platform/Module.cpp"
+-    "${WEBKIT_DIR}/Platform/glib/ModuleGlib.cpp"
+-    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitWebProcessExtension.cpp"
+-    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebProcessExtensionManager.cpp"
+-)
  WEBKIT_ADD_PREFIX_HEADER(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle WebKitPrefix.h PREFIX_LANGUAGES CXX)
  target_link_libraries(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle WebKit)
+--- a/Source/WebKit/CMakeLists.txt
++++ b/Source/WebKit/CMakeLists.txt
+@@ -1453,3 +1453,7 @@
+ WEBKIT_FRAMEWORK(WebKit)
++if (WIN32)
++    set_target_properties(WebKit PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
++endif ()
