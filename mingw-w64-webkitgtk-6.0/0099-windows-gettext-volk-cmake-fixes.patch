@@ -1,0 +1,42 @@
+--- a/Source/WebCore/platform/gtk/po/CMakeLists.txt
++++ b/Source/WebCore/platform/gtk/po/CMakeLists.txt
+@@ -13,7 +13,13 @@
+ # GETTEXT_CREATE_TRANSLATIONS automatically runs msgmerge, which is something we
+ # didn't do in the old autotools build. This overwrites all the po files in the
+ # Source directory. Perhaps we want this, but for now disable it to maintain compatibility.
+-set(GETTEXT_MSGMERGE_EXECUTABLE :)
++if (WIN32)
++    # CMake's FindGettext module invokes this even when msgmerge is intentionally
++    # disabled. A POSIX ':' command is not available under the Windows command shell.
++    set(GETTEXT_MSGMERGE_EXECUTABLE cmd.exe /c rem)
++else ()
++    set(GETTEXT_MSGMERGE_EXECUTABLE :)
++endif ()
+ 
+ set(domain WebKitGTK-${WEBKITGTK_API_VERSION})
+ set(build_directory ${CMAKE_BINARY_DIR}/Source/WebCore/platform/gtk/po)
+@@ -395,6 +401,26 @@
+     if (NOT TARGET volk::volk OR NOT TARGET volk::volk_headers)
+         message(FATAL_ERROR "Volk is required for USE_VULKAN")
+     endif ()
++
++    if (WIN32)
++        # Some MinGW Volk packages contain the build machine's absolute prefix
++        # in their imported target metadata. Repair stale include paths using
++        # the active toolchain prefix so cross-drive CI builds remain relocatable.
++        foreach (_volk_target volk::volk volk::volk_headers)
++            get_target_property(_volk_include_dirs ${_volk_target} INTERFACE_INCLUDE_DIRECTORIES)
++            if (_volk_include_dirs)
++                set(_volk_fixed_include_dirs)
++                foreach (_volk_include_dir IN LISTS _volk_include_dirs)
++                    if (NOT EXISTS "${_volk_include_dir}" AND _volk_include_dir MATCHES "^[A-Za-z]:[/\\\\].*/include$")
++                        list(APPEND _volk_fixed_include_dirs "${CMAKE_INSTALL_PREFIX}/include")
++                    else ()
++                        list(APPEND _volk_fixed_include_dirs "${_volk_include_dir}")
++                    endif ()
++                endforeach ()
++                set_target_properties(${_volk_target} PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${_volk_fixed_include_dirs}")
++            endif ()
++        endforeach ()
++    endif ()
+ endif ()
