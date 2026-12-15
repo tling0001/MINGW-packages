@@ -1,9 +1,13 @@
 --- a/Source/WebKit/PlatformGTK.cmake
 +++ b/Source/WebKit/PlatformGTK.cmake
-@@ -516,4 +516,7 @@
+@@ -515,6 +515,12 @@
+ 
  # Commands for building the built-in injected bundle.
  add_library(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle MODULE "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitInjectedBundleMain.cpp")
 +target_sources(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle PRIVATE
++    "${WEBKIT_DIR}/Platform/Module.cpp"
++    "${WEBKIT_DIR}/Platform/glib/ModuleGlib.cpp"
++    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitWebProcessExtension.cpp"
 +    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebProcessExtensionManager.cpp"
 +)
  WEBKIT_ADD_PREFIX_HEADER(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle WebKitPrefix.h PREFIX_LANGUAGES CXX)
