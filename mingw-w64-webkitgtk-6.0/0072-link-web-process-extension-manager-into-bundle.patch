@@ -18,7 +18,9 @@
  
  WEBKIT_FRAMEWORK(WebKit)
 +if (WIN32)
-+    set_target_properties(WebKit PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
++    # CMake's WINDOWS_EXPORT_ALL_SYMBOLS does not generate exports for MinGW.
++    # Export WebKit's internal GLib extension-manager entry points for the bundle DLL.
++    target_link_options(WebKit PRIVATE -Wl,--export-all-symbols)
 +endif ()
  if (USE_APPLE_INTERNAL_SDK)
      WEBKIT_TARGET_USE_PGO(WebKit PROFILE WebKit)
