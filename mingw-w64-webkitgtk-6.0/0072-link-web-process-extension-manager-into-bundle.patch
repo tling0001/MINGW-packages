@@ -1,6 +1,6 @@
 --- a/Source/WebKit/PlatformGTK.cmake
 +++ b/Source/WebKit/PlatformGTK.cmake
-@@ -514,6 +514,9 @@
+@@ -516,4 +516,7 @@
  # Commands for building the built-in injected bundle.
  add_library(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle MODULE "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitInjectedBundleMain.cpp")
 +target_sources(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle PRIVATE
