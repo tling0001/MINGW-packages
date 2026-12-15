@@ -15,7 +15,7 @@
  
  set(domain WebKitGTK-${WEBKITGTK_API_VERSION})
  set(build_directory ${CMAKE_BINARY_DIR}/Source/WebCore/platform/gtk/po)
-@@ -395,6 +401,26 @@
+@@ -395,6 +395,26 @@
      if (NOT TARGET volk::volk OR NOT TARGET volk::volk_headers)
          message(FATAL_ERROR "Volk is required for USE_VULKAN")
      endif ()
