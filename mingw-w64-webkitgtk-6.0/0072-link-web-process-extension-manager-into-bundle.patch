@@ -11,19 +11,6 @@
  list(APPEND WebKit_PRIVATE_INCLUDE_DIRECTORIES
      "${JavaScriptCoreGLib_DERIVED_SOURCES_DIR}/jsc"
  )
-@@ -525,12 +529,6 @@
- 
- # Commands for building the built-in injected bundle.
- add_library(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle MODULE "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitInjectedBundleMain.cpp")
--target_sources(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle PRIVATE
--    "${WEBKIT_DIR}/Platform/Module.cpp"
--    "${WEBKIT_DIR}/Platform/glib/ModuleGlib.cpp"
--    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebKitWebProcessExtension.cpp"
--    "${WEBKIT_DIR}/WebProcess/InjectedBundle/API/glib/WebProcessExtensionManager.cpp"
--)
- WEBKIT_ADD_PREFIX_HEADER(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle WebKitPrefix.h PREFIX_LANGUAGES CXX)
- target_link_libraries(webkit${WEBKITGTK_API_INFIX}gtkinjectedbundle WebKit)
- 
 --- a/Source/WebKit/CMakeLists.txt
 +++ b/Source/WebKit/CMakeLists.txt
 @@ -1453,6 +1453,9 @@
