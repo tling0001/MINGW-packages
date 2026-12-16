@@ -1,0 +1,16 @@
+--- a/Source/JavaScriptCore/CMakeLists.txt
++++ b/Source/JavaScriptCore/CMakeLists.txt
+@@ -1868,7 +1868,13 @@ if (NOT "${PORT}" STREQUAL "Mac")
+     if (${JavaScriptCore_LIBRARY_TYPE} STREQUAL "SHARED")
+         WEBKIT_POPULATE_LIBRARY_VERSION(JAVASCRIPTCORE)
+         set_target_properties(JavaScriptCore PROPERTIES VERSION ${JAVASCRIPTCORE_VERSION} SOVERSION ${JAVASCRIPTCORE_VERSION_MAJOR})
+-        install(TARGETS JavaScriptCore DESTINATION "${LIB_INSTALL_DIR}")
++        # On Windows, shared-library DLLs are RUNTIME artifacts. Keep the DLL
++        # with the other runtime dependencies in bin while installing import
++        # libraries and Unix shared libraries in lib.
++        install(TARGETS JavaScriptCore
++            RUNTIME DESTINATION "${EXEC_INSTALL_DIR}"
++            LIBRARY DESTINATION "${LIB_INSTALL_DIR}"
++            ARCHIVE DESTINATION "${LIB_INSTALL_DIR}")
+     endif ()
+ endif ()
