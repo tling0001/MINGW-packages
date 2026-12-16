@@ -5,7 +5,7 @@ _realname=webkitgtk-6.0
 pkgbase=mingw-w64-${_realname}
 pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
 pkgver=2.54.2
-pkgrel=276
+pkgrel=277
 pkgdesc="Web content engine for GTK 4 (WebKitGTK API 6.0) (mingw-w64)"
 arch=('any')
 mingw_arch=('clang64' 'clangarm64')
@@ -135,8 +135,9 @@ source=("https://www.webkitgtk.org/releases/webkitgtk-${pkgver}.tar.xz"
         "0071-fix-skia-win-build-definition.patch"
         "0072-link-web-process-extension-manager-into-bundle.patch"
         "0099-windows-gettext-volk-cmake-fixes.patch"
+        "0100-windows-javascriptcore-runtime-install.patch"
         )
-sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('a76345b391bef6211fb5ab6cfab2e86b285d18cda17cbb9ade595f1252b86065' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 # WebKit's source tarball contains links that bsdtar cannot materialize on Windows.
 # Follow the extraction workaround used by mingw-w64-qemu.
@@ -208,9 +209,10 @@ prepare() {
     "${srcdir}/0071-fix-skia-win-build-definition.patch" \
     "${srcdir}/0072-link-web-process-extension-manager-into-bundle.patch" \
     "${srcdir}/0099-windows-gettext-volk-cmake-fixes.patch" \
+    "${srcdir}/0100-windows-javascriptcore-runtime-install.patch" \
     ; do
     case "${patch_file}" in
-      *0001-*|*0025-*|*0027-*|*0030-*|*0045-*|*0052-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0067-*|*0068-*|*0069-*|*0070-*|*0071-*|*0072-*|*0091-*|*0092-*|*0093-*|*0094-*|*0095-*|*0096-*|*0097-*|*0098-*|*0099-*)
+      *0001-*|*0025-*|*0027-*|*0030-*|*0045-*|*0052-*|*0056-*|*0057-*|*0058-*|*0059-*|*0060-*|*0061-*|*0062-*|*0063-*|*0064-*|*0022-*|*0065-*|*0066-*|*0067-*|*0068-*|*0069-*|*0070-*|*0071-*|*0072-*|*0091-*|*0092-*|*0093-*|*0094-*|*0095-*|*0096-*|*0097-*|*0098-*|*0099-*|*0100-*)
         patch --fuzz=0 -d "${source_dir}" -Np1 -i "${patch_file}" || return 1
         ;;
       *)
@@ -290,4 +292,16 @@ package() {
 
   install -Dm644 "${srcdir}/webkitgtk-${pkgver}/Source/JavaScriptCore/COPYING.LIB" \
     "${pkgdir}${MINGW_PREFIX}/share/licenses/${_realname}/COPYING.LIB"
+
+  # Launch MiniBrowser with the MSYS2 runtime DLL directories available even
+  # when started from Explorer or a shell that does not inherit CLANG64 PATH.
+  install -d "${pkgdir}${MINGW_PREFIX}/bin"
+  cat > "${pkgdir}${MINGW_PREFIX}/bin/MiniBrowser.cmd" <<'EOF'
+@echo off
+setlocal
+set "_webkit_prefix=%~dp0.."
+set "PATH=%~dp0;%_webkit_prefix%\lib;%PATH%"
+"%_webkit_prefix%\libexec\webkitgtk-6.0\MiniBrowser.exe" %*
+exit /b %ERRORLEVEL%
+EOF
 }
