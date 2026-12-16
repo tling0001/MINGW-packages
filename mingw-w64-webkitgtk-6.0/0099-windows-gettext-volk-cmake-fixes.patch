@@ -17,7 +17,7 @@
  set(build_directory ${CMAKE_BINARY_DIR}/Source/WebCore/platform/gtk/po)
 --- a/Source/cmake/OptionsGTK.cmake
 +++ b/Source/cmake/OptionsGTK.cmake
-@@ -395,6 +395,25 @@
+@@ -395,6 +395,26 @@
      if (NOT TARGET volk::volk OR NOT TARGET volk::volk_headers)
          message(FATAL_ERROR "Volk is required for USE_VULKAN")
      endif ()
@@ -42,3 +42,6 @@
 +        endforeach ()
 +    endif ()
  endif ()
+ 
+ # Resolve FreeType so WOFF2Checks can detect its builtin WOFF2 support. Skia
+ # resolves it again later, in a subdirectory scope that is not visible here.
