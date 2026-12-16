@@ -1,18 +1,16 @@
-diff --git a/Source/WebKit/UIProcess/gtk/AcceleratedBackingStore.cpp b/Source/WebKit/UIProcess/gtk/AcceleratedBackingStore.cpp
-index 59023fc..27b3479 100644
 --- a/Source/WebKit/UIProcess/gtk/AcceleratedBackingStore.cpp
 +++ b/Source/WebKit/UIProcess/gtk/AcceleratedBackingStore.cpp
-@@ -395,6 +395,7 @@ void AcceleratedBackingStore::BufferDMABuf::release()
- 
+@@ -395,6 +395,7 @@
+
  RefPtr<AcceleratedBackingStore::Buffer> AcceleratedBackingStore::BufferEGLImage::create(WebPageProxy& webPage, uint64_t id, uint64_t surfaceID, const IntSize& size, RendererBufferFormat::Usage usage, DMABufBufferAttributes&& dmaBufAttributes)
  {
 +#if USE(GBM)
      auto* glDisplay = Display::singleton().glDisplay();
      if (!glDisplay)
          return nullptr;
-@@ -406,6 +407,15 @@ RefPtr<AcceleratedBackingStore::Buffer> AcceleratedBackingStore::BufferEGLImage:
+@@ -406,6 +407,15 @@
      }
- 
+
      return adoptRef(*new BufferEGLImage(webPage, id, surfaceID, size, usage, WTF::move(dmaBufAttributes), image));
 +#else
 +    UNUSED_PARAM(webPage);
@@ -24,5 +22,5 @@ index 59023fc..27b3479 100644
 +    return nullptr;
 +#endif
  }
- 
+
  AcceleratedBackingStore::BufferEGLImage::BufferEGLImage(WebPageProxy& webPage, uint64_t id, uint64_t surfaceID, const IntSize& size, RendererBufferFormat::Usage usage, DMABufBufferAttributes&& dmaBufAttributes, EGLImage image)
