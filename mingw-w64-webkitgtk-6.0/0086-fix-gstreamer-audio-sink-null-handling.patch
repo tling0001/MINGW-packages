@@ -1,0 +1,87 @@
+--- a/Source/WebCore/platform/graphics/gstreamer/GStreamerCommon.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/GStreamerCommon.cpp
+@@ -1195,25 +1195,40 @@
+ 
+ GstElement* /* (transfer floating) */ createAutoAudioSink(const String& role)
+ {
+-    auto* audioSink = makeGStreamerElement("autoaudiosink"_s);
+-    g_signal_connect_data(audioSink, "child-added", G_CALLBACK(+[](GstChildProxy*, GObject* object, gchar*, gpointer userData) {
+-        auto* role = reinterpret_cast<StringImpl*>(userData);
+-        auto* objectClass = G_OBJECT_GET_CLASS(object);
+-        if (role && g_object_class_find_property(objectClass, "stream-properties")) {
+-            GUniquePtr<GstStructure> properties(gst_structure_new("stream-properties", "media.role", G_TYPE_STRING, role->utf8().data(), nullptr));
+-            g_object_set(object, "stream-properties", properties.get(), nullptr);
++    // autoaudiosink is provided by an optional GStreamer plugin and may be
++    // unavailable on platforms without a configured audio output backend.
++    auto* audioSink = gst_element_factory_make("autoaudiosink", nullptr);
++    if (!audioSink) {
++        GST_WARNING("GStreamer autoaudiosink is unavailable; falling back to fakesink");
++        audioSink = gst_element_factory_make("fakesink", nullptr);
++        if (!audioSink) {
++            GST_ERROR("GStreamer fakesink is unavailable; cannot create an audio sink");
++            return nullptr;
++        }
++        // Preserve pipeline clocking even though audio is discarded.
++        g_object_set(audioSink, "sync", TRUE, nullptr);
++    }
++
++    // Only GstChildProxy implementations provide the child-added signal.
++    if (GST_IS_CHILD_PROXY(audioSink))
++        g_signal_connect_data(audioSink, "child-added", G_CALLBACK(+[](GstChildProxy*, GObject* object, gchar*, gpointer userData) {
++            auto* role = reinterpret_cast<StringImpl*>(userData);
++            auto* objectClass = G_OBJECT_GET_CLASS(object);
++            if (role && g_object_class_find_property(objectClass, "stream-properties")) {
++                GUniquePtr<GstStructure> properties(gst_structure_new("stream-properties", "media.role", G_TYPE_STRING, role->utf8().data(), nullptr));
++                g_object_set(object, "stream-properties", properties.get(), nullptr);
+ IGNORE_WARNINGS_BEGIN("cast-align")
+-            GST_DEBUG("Set media.role as %s on %" GST_PTR_FORMAT, role->utf8().data(), GST_ELEMENT_CAST(object));
++                GST_DEBUG("Set media.role as %s on %" GST_PTR_FORMAT, role->utf8().data(), GST_ELEMENT_CAST(object));
+ IGNORE_WARNINGS_END
+-        }
+-        if (g_object_class_find_property(objectClass, "client-name")) {
+-            auto& clientName = getApplicationName();
+-            g_object_set(object, "client-name", clientName.ascii().data(), nullptr);
+-        }
+-    }), role.isolatedCopy().releaseImpl().leakRef(), static_cast<GClosureNotify>([](gpointer userData, GClosure*) {
+-        if (auto* roleImpl = reinterpret_cast<StringImpl*>(userData))
+-            roleImpl->deref();
+-    }), static_cast<GConnectFlags>(0));
++            }
++            if (g_object_class_find_property(objectClass, "client-name")) {
++                auto& clientName = getApplicationName();
++                g_object_set(object, "client-name", clientName.ascii().data(), nullptr);
++            }
++        }), role.isolatedCopy().releaseImpl().leakRef(), static_cast<GClosureNotify>([](gpointer userData, GClosure*) {
++            if (auto* roleImpl = reinterpret_cast<StringImpl*>(userData))
++                roleImpl->deref();
++        }), static_cast<GConnectFlags>(0));
+     ASSERT(g_object_is_floating(audioSink));
+     return audioSink;
+ }
+@@ -1228,7 +1243,7 @@
+         //   runtime requirements are not fullfilled.
+         if (device)
+             audioSink = gst_device_create_element(device.get(), "audio-output-sink");
+-        else
++        if (!audioSink)
+             audioSink = createAutoAudioSink(role);
+     }
+ 
+--- a/Source/WebCore/platform/graphics/gstreamer/GStreamerAudioMixer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/GStreamerAudioMixer.cpp
+@@ -62,11 +62,12 @@
+ 
+     auto* mixer = makeGStreamerElement("audiomixer"_s);
+ 
+-    // Use a device-specific sink if a GstDevice is provided, otherwise fall back to autoaudiosink.
+-    GstElement* audioSink;
++    // Use a device-specific sink if possible, otherwise fall back to the
++    // automatic sink (which itself falls back to fakesink when unavailable).
++    GstElement* audioSink = nullptr;
+     if (device)
+         audioSink = gst_device_create_element(device.get(), "audio-output-sink");
+-    else
++    if (!audioSink)
+         audioSink = createAutoAudioSink({ });
+ 
+     gst_bin_add_many(GST_BIN_CAST(pipeline.get()), mixer, audioSink, nullptr);
