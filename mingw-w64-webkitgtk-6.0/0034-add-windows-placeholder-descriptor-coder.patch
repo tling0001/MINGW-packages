@@ -3,33 +3,6 @@
 @@ -53,0 +54,2 @@
 +#elif OS(WINDOWS)
 +#include "win/ArgumentCodersWin.h"
---- a/Source/WebKit/PlatformGTK.cmake
-+++ b/Source/WebKit/PlatformGTK.cmake
-@@ -47,6 +47,24 @@
-     "SourcesGTK.txt"
- )
- 
-+if (WIN32)
-+    list(APPEND WebKit_UNIFIED_SOURCE_EXCLUDES
-+        "^Platform/IPC/glib/ConnectionGLib\\.cpp"
-+        "^Platform/IPC/unix/ArgumentCodersUnix\\.cpp"
-+        "^Platform/IPC/unix/IPCSemaphoreUnix\\.cpp"
-+        "^Platform/IPC/unix/IPCUtilitiesUnix\\.cpp"
-+        "^Shared/unix/AuxiliaryProcessMain\\.cpp"
-+        "^UIProcess/Launcher/glib/ProcessLauncherGLib\\.cpp"
-+    )
-+    list(APPEND WebKit_SOURCES
-+        Platform/IPC/win/ArgumentCodersWin.cpp
-+        Platform/IPC/win/ConnectionWin.cpp
-+        Platform/IPC/win/IPCSemaphoreWin.cpp
-+        Shared/win/AuxiliaryProcessMainWin.cpp
-+        UIProcess/Launcher/win/ProcessLauncherWin.cpp
-+    )
-+endif ()
-+
- list(APPEND WebKit_LIBRARIES
-     GLib::GioUnix
-     GLib::Module
 --- /dev/null
 +++ b/Source/WebKit/Platform/IPC/win/ArgumentCodersWin.h
 @@ -0,0 +1,39 @@
