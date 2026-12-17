@@ -108,6 +108,7 @@
 +    }
  
      gst_bin_add_many(GST_BIN_CAST(pipeline.get()), mixer, audioSink, nullptr);
+ 
 @@ -80,7 +88,7 @@
          RunLoop::Timer(RunLoop::mainSingleton(), "GStreamerAudioMixer::TeardownTimer"_s, [deviceId] { GStreamerAudioMixer::singleton().teardownPipeline(deviceId); })
      });
@@ -115,6 +116,8 @@
 -    return *addResult.iterator->value;
 +    return addResult.iterator->value.get();
  }
+ 
+ 
 @@ -135,7 +143,9 @@
  {
      auto resolvedDeviceId = deviceId.isEmpty() ? "default"_s : deviceId;
@@ -125,6 +128,7 @@
 +        return nullptr;
  
      GstElement* src = makeGStreamerElement("interaudiosrc"_s, unsafeSpan(GST_ELEMENT_NAME(interaudioSink)));
+ 
 @@ -161,24 +171,24 @@
      if (GRefPtr pad = adoptGRef(gst_bin_find_unlinked_pad(GST_BIN_CAST(bin), GST_PAD_SINK)))
          gst_element_add_pad(GST_ELEMENT_CAST(bin), gst_ghost_pad_new("sink", pad.get()));
@@ -184,6 +188,8 @@
 +        if (sink->priv->mixerPad)
 +            g_object_set_property(G_OBJECT(sink->priv->mixerPad.get()), "mute", value);
          break;
+ 
+ 
 @@ -133,11 +135,17 @@
  
      switch (propID) {
@@ -202,6 +208,8 @@
 +        else
 +            g_value_set_boolean(value, FALSE);
          break;
+ 
+ 
 @@ -255,13 +263,15 @@
  #endif
          priv->mixerPad = mixer.registerProducer(priv->interAudioSink.get(), forcedSampleRate, priv->deviceId, priv->device);
