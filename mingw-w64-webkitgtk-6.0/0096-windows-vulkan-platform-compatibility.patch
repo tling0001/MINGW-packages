@@ -74,7 +74,6 @@ index e056406..d81fc7e 100644
      if (is<PlatformDisplayGBM>(display))
          drmFileDescriptor = drmFileDescriptorForGBMDisplay();
  #endif
- 
 @@ -419,7 +423,7 @@ Result<PhysicalDevice> Instance::deviceForDisplay(PlatformDisplay& display)
      if (!drmFileDescriptor)
          drmFileDescriptor = drmFileDescriptorForDisplay(display);
@@ -110,4 +109,4 @@ index 752f510..7d72847 100644
 +    iface->lookup = webkitAutoconfigProxyResolverLookup;
 +    iface->lookup_async = webkitAutoconfigProxyResolverLookupAsync;
 +    iface->lookup_finish = webkitAutoconfigProxyResolverLookupFinish;
-}
+ }
