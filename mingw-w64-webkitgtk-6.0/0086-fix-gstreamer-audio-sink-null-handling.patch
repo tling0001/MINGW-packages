@@ -82,7 +82,13 @@
          result->value->teardownTimer.stop();
 -        return *result->value;
 +        return result->value.get();
-@@
+     }
+ 
+     auto pipelineName = makeString("webkitaudiomixer-"_s, deviceId);
+@@ -62,12 +62,20 @@
+ 
+     auto* mixer = makeGStreamerElement("audiomixer"_s);
+ 
 -    // Use a device-specific sink if a GstDevice is provided, otherwise fall back to autoaudiosink.
 -    GstElement* audioSink;
 +    // Use a device-specific sink if possible, otherwise fall back to the
@@ -100,35 +106,57 @@
 +        gst_element_set_state(pipeline.get(), GST_STATE_NULL);
 +        return nullptr;
 +    }
-@@
+ 
+     gst_bin_add_many(GST_BIN_CAST(pipeline.get()), mixer, audioSink, nullptr);
+@@ -80,7 +88,7 @@
+         RunLoop::Timer(RunLoop::mainSingleton(), "GStreamerAudioMixer::TeardownTimer"_s, [deviceId] { GStreamerAudioMixer::singleton().teardownPipeline(deviceId); })
+     });
+     auto addResult = locker->m_pipelines.set(deviceId, WTF::move(mp));
 -    return *addResult.iterator->value;
 +    return addResult.iterator->value.get();
-@@
+ }
+@@ -135,7 +143,9 @@
+ {
+     auto resolvedDeviceId = deviceId.isEmpty() ? "default"_s : deviceId;
+     DataMutexLocker locker { m_streamingMembers };
 -    auto& mp = ensureMixerPipeline(locker, resolvedDeviceId, device);
 +    auto* mp = ensureMixerPipeline(locker, resolvedDeviceId, device);
 +    if (!mp)
 +        return nullptr;
-@@
+ 
+     GstElement* src = makeGStreamerElement("interaudiosrc"_s, unsafeSpan(GST_ELEMENT_NAME(interaudioSink)));
+@@ -161,24 +171,24 @@
+     if (GRefPtr pad = adoptGRef(gst_bin_find_unlinked_pad(GST_BIN_CAST(bin), GST_PAD_SINK)))
+         gst_element_add_pad(GST_ELEMENT_CAST(bin), gst_ghost_pad_new("sink", pad.get()));
+ 
 -    gst_bin_add_many(GST_BIN_CAST(mp.pipeline.get()), src, bin, nullptr);
 +    gst_bin_add_many(GST_BIN_CAST(mp->pipeline.get()), src, bin, nullptr);
-@@
+     gst_element_link(src, bin);
+ 
 -    bool shouldStart = !mp.mixer->numsinkpads;
 +    bool shouldStart = !mp->mixer->numsinkpads;
  
 -    GRefPtr mixerPad = adoptGRef(gst_element_request_pad_simple(mp.mixer.get(), "sink_%u"));
 +    GRefPtr mixerPad = adoptGRef(gst_element_request_pad_simple(mp->mixer.get(), "sink_%u"));
-@@
+     GRefPtr srcPad = adoptGRef(gst_element_get_static_pad(bin, "src"));
+     gst_pad_link(srcPad.get(), mixerPad.get());
+ 
+     if (shouldStart)
 -        gst_element_set_state(mp.pipeline.get(), GST_STATE_READY);
 +        gst_element_set_state(mp->pipeline.get(), GST_STATE_READY);
      else
 -        gst_bin_sync_children_states(GST_BIN_CAST(mp.pipeline.get()));
 +        gst_bin_sync_children_states(GST_BIN_CAST(mp->pipeline.get()));
-@@
+ 
+     locker->m_padToDeviceId.set(mixerPad.get(), resolvedDeviceId);
+ 
 -    GST_DEBUG_OBJECT(mp.pipeline.get(), "Registered audio producer %" GST_PTR_FORMAT, mixerPad.get());
 -    dumpBinToDotFile(mp.pipeline.get(), "audio-mixer-after-producer-registration"_s);
 +    GST_DEBUG_OBJECT(mp->pipeline.get(), "Registered audio producer %" GST_PTR_FORMAT, mixerPad.get());
 +    dumpBinToDotFile(mp->pipeline.get(), "audio-mixer-after-producer-registration"_s);
-@@
+     return mixerPad;
+ }
+ 
 --- a/Source/WebCore/platform/graphics/gstreamer/GStreamerAudioMixer.h
 +++ b/Source/WebCore/platform/graphics/gstreamer/GStreamerAudioMixer.h
 @@ -58,7 +58,7 @@
@@ -156,7 +184,8 @@
 +        if (sink->priv->mixerPad)
 +            g_object_set_property(G_OBJECT(sink->priv->mixerPad.get()), "mute", value);
          break;
-@@
+@@ -133,11 +135,17 @@
+ 
      switch (propID) {
      case WEBKIT_AUDIO_SINK_PROP_VOLUME: {
 -        g_object_get_property(G_OBJECT(sink->priv->mixerPad.get()), "volume", value);
@@ -172,7 +201,11 @@
 +            g_object_get_property(G_OBJECT(sink->priv->mixerPad.get()), "mute", value);
 +        else
 +            g_value_set_boolean(value, FALSE);
-@@
+         break;
+@@ -255,13 +263,15 @@
+ #endif
+         priv->mixerPad = mixer.registerProducer(priv->interAudioSink.get(), forcedSampleRate, priv->deviceId, priv->device);
+ 
 -        // Bring the new pipeline to the current element state.
 -        GstState currentState;
 -        gst_element_get_state(element, &currentState, nullptr, 0);
@@ -190,3 +223,5 @@
 +                    mixer.ensureState(GST_STATE_CHANGE_PAUSED_TO_PLAYING, priv->deviceId);
 +            }
          }
+     }
+     return true;
