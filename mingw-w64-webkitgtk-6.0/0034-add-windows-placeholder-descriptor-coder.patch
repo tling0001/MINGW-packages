@@ -5,8 +5,7 @@
 +#include "win/ArgumentCodersWin.h"
 --- a/Source/WebKit/PlatformGTK.cmake
 +++ b/Source/WebKit/PlatformGTK.cmake
-@@ -46,8 +46,14 @@
- list(APPEND WebKit_UNIFIED_SOURCE_LIST_FILES
+@@ -47,6 +47,12 @@
      "SourcesGTK.txt"
  )
  
