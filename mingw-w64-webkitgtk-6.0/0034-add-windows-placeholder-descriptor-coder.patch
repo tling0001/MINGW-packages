@@ -3,6 +3,22 @@
 @@ -53,0 +54,2 @@
 +#elif OS(WINDOWS)
 +#include "win/ArgumentCodersWin.h"
+--- a/Source/WebKit/PlatformGTK.cmake
++++ b/Source/WebKit/PlatformGTK.cmake
+@@ -46,8 +46,14 @@
+ list(APPEND WebKit_UNIFIED_SOURCE_LIST_FILES
+     "SourcesGTK.txt"
+ )
+ 
++if (WIN32)
++    list(APPEND WebKit_SOURCES
++        Platform/IPC/win/ArgumentCodersWin.cpp
++    )
++endif ()
++
+ list(APPEND WebKit_LIBRARIES
+     GLib::GioUnix
+     GLib::Module
 --- /dev/null
 +++ b/Source/WebKit/Platform/IPC/win/ArgumentCodersWin.h
 @@ -0,0 +1,39 @@
