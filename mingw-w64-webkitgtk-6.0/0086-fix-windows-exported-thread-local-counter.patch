@@ -5,7 +5,7 @@ index 3f5317b..5879db0 100644
 @@ -89,7 +89,11 @@ static_assert(sizeof(ContainerNode) == sizeof(SameSizeAsContainerNode), "Contain
  static void dispatchChildInsertionEvents(Node&);
  static void dispatchChildRemovalEvents(Ref<Node>&);
-
+ 
 -thread_local unsigned ScriptDisallowedScope::s_count = 0;
 +unsigned& ScriptDisallowedScope::count()
 +{
@@ -26,10 +26,10 @@ index 3c67507..9511a56 100644
 -        ++s_count;
 +        ++count();
      }
-
+ 
      ScriptDisallowedScope(const ScriptDisallowedScope&)
 @@ -49,8 +49,8 @@ public:
-
+ 
      ~ScriptDisallowedScope()
      {
 -        ASSERT(s_count);
@@ -37,21 +37,21 @@ index 3c67507..9511a56 100644
 +        ASSERT(count());
 +        count()--;
      }
-
+ 
      ScriptDisallowedScope& operator=(const ScriptDisallowedScope&)
-@@ -60,12 +60,12 @@ public:
+@@ -60,11 +60,11 @@ public:
      static bool isScriptAllowedInMainThread()
      {
 -        return !isInWebProcess() || !isMainThread() || !s_count;
 +        return !isInWebProcess() || !isMainThread() || !count();
      }
-
+ 
      static bool isScriptAllowedInCurrentThread()
      {
 -        return !isInWebProcess() || !s_count;
 +        return !isInWebProcess() || !count();
      }
-
+ 
      class InMainThread {
 @@ -73,14 +73,14 @@ public:
          InMainThread()
@@ -60,7 +60,7 @@ index 3c67507..9511a56 100644
 -            ++s_count;
 +            ++count();
          }
-
+ 
          ~InMainThread()
          {
              ASSERT(isMainThread());
@@ -69,16 +69,16 @@ index 3c67507..9511a56 100644
 +            ASSERT(count());
 +            --count();
          }
-
+ 
          // Don't enable this assertion in release since it's O(n).
-@@ -98,16 +98,16 @@ public:
+@@ -98,17 +98,17 @@ public:
          static bool hasDisallowedScope()
          {
              ASSERT(isMainThread());
 -            return s_count;
 +            return count();
          }
-
+ 
          static bool isScriptAllowed()
          {
              ASSERT(isMainThread());
@@ -91,15 +91,15 @@ index 3c67507..9511a56 100644
  #endif
          }
      };
-
-@@ -159,19 +159,20 @@ public:
+ 
+@@ -159,20 +159,21 @@ public:
          DisableAssertionsInScope()
          {
              ASSERT(isMainThread());
 -            std::swap(s_count, m_originalCount);
 +            std::swap(count(), m_originalCount);
          }
-
+ 
          ~DisableAssertionsInScope()
          {
 -            s_count = m_originalCount;
@@ -108,11 +108,12 @@ index 3c67507..9511a56 100644
      private:
          unsigned m_originalCount { 0 };
      };
-
+ 
  private:
 -    WEBCORE_EXPORT static thread_local unsigned s_count;
 +    // Exporting thread-local data from a Windows DLL is unsupported. Export an accessor instead.
 +    WEBCORE_EXPORT static unsigned& count();
  };
-
+ 
  } // namespace WebCore
+ 
