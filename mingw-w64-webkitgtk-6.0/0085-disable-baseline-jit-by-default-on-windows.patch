@@ -1,0 +1,5 @@
+--- a/Source/JavaScriptCore/runtime/OptionsList.h
++++ b/Source/JavaScriptCore/runtime/OptionsList.h
+@@ -86,1 +86,1 @@
+-    v(Bool, useBaselineJIT, true, Normal, "allows the baseline JIT to be used if true"_s) \
++    v(Bool, useBaselineJIT, false, Normal, "allows the baseline JIT to be used if true"_s) \
