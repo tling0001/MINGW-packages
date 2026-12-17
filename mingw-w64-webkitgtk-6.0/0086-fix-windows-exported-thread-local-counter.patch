@@ -39,7 +39,8 @@ index 3c67507..9511a56 100644
      }
  
      ScriptDisallowedScope& operator=(const ScriptDisallowedScope&)
-@@ -60,11 +60,11 @@ public:
+@@ -60,12 +60,12 @@ public:
+ 
      static bool isScriptAllowedInMainThread()
      {
 -        return !isInWebProcess() || !isMainThread() || !s_count;
@@ -71,7 +72,7 @@ index 3c67507..9511a56 100644
          }
  
          // Don't enable this assertion in release since it's O(n).
-@@ -98,17 +98,17 @@ public:
+@@ -98,16 +98,16 @@ public:
          static bool hasDisallowedScope()
          {
              ASSERT(isMainThread());
@@ -91,8 +92,7 @@ index 3c67507..9511a56 100644
  #endif
          }
      };
- 
-@@ -159,20 +159,21 @@ public:
+@@ -159,19 +159,20 @@ public:
          DisableAssertionsInScope()
          {
              ASSERT(isMainThread());
@@ -116,4 +116,3 @@ index 3c67507..9511a56 100644
  };
  
  } // namespace WebCore
- 
