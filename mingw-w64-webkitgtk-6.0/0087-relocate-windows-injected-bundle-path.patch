@@ -1,0 +1,42 @@
+--- a/Source/WebKit/UIProcess/API/glib/WebKitWebContext.cpp
++++ b/Source/WebKit/UIProcess/API/glib/WebKitWebContext.cpp
+@@ -60,6 +60,10 @@
+ #include <WebCore/ResourceLoaderIdentifier.h>
+ #include <cstdlib>
+ #include <glib/gi18n-lib.h>
++#if OS(WINDOWS)
++#include <windows.h>
++#include <glib/gwin32.h>
++#endif
+ #include <libintl.h>
+ #include <memory>
+ #include <pal/HysteresisActivity.h>
+@@ -351,6 +355,28 @@
+     if (bundleDirectory && g_file_test(bundleDirectory, G_FILE_TEST_IS_DIR))
+         return bundleDirectory;
+ 
++#if OS(WINDOWS)
++    // Resolve the installation prefix from the WebKit DLL itself, not from the
++    // executable. The executable may live in libexec while WebKit is installed
++    // under a relocatable MSYS2 prefix.
++    static const char* relocatableInjectedBundlePath = []() -> const char* {
++        HMODULE module = nullptr;
++        if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
++                reinterpret_cast<LPCWSTR>(&injectedBundleDirectory), &module))
++            return nullptr;
++
++        GUniquePtr<char> installationDirectory(g_win32_get_package_installation_directory_of_module(module));
++        if (!installationDirectory)
++            return nullptr;
++
++        return g_build_path("/", installationDirectory.get(), "lib",
++            "webkit" WEBKITGTK_API_INFIX "gtk-" WEBKITGTK_API_VERSION,
++            "injected-bundle", nullptr);
++    }();
++    if (relocatableInjectedBundlePath)
++        return relocatableInjectedBundlePath;
++#endif
++
+     static const char* injectedBundlePath = PKGLIBDIR "/injected-bundle/";
+     return injectedBundlePath;
+ }
