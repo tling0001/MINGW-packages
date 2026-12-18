@@ -17,8 +17,8 @@
  
 +#if OS(WINDOWS)
 +    // Resolve the installation prefix from the WebKit DLL itself, not from the
-+    // executable. The executable may live in libexec while WebKit is installed
-+    // under a relocatable MSYS2 prefix.
++    // executable or its launch environment. MiniBrowser is a native Windows
++    // process whether started from Explorer, a Windows shell, or MSYS2 Bash.
 +    static const char* relocatableInjectedBundlePath = []() -> const char* {
 +        HMODULE module = nullptr;
 +        if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
@@ -33,7 +33,7 @@
 +            "webkit" WEBKITGTK_API_INFIX "gtk-" WEBKITGTK_API_VERSION,
 +            "injected-bundle", nullptr);
 +    }();
-+    if (relocatableInjectedBundlePath)
++    if (relocatableInjectedBundlePath && g_file_test(relocatableInjectedBundlePath, G_FILE_TEST_IS_DIR))
 +        return relocatableInjectedBundlePath;
 +#endif
 +
