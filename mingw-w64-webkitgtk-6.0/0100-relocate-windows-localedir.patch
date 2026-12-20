@@ -8,7 +8,7 @@
  #include <wtf/FileSystem.h>
  #include <wtf/HashMap.h>
  #include <wtf/HashSet.h>
-@@ -383,6 +384,37 @@
+@@ -383,6 +384,38 @@
      return injectedBundlePath;
  }
  
@@ -43,10 +43,11 @@
 +    return LOCALEDIR;
 +#endif
 +}
- 
++
  static void webkitWebContextGetProperty(GObject* object, guint propID, GValue* value, GParamSpec* paramSpec)
  {
-@@ -552,7 +584,7 @@
+     WebKitWebContext* context = WEBKIT_WEB_CONTEXT(object);
+@@ -551,7 +584,7 @@
  
      GObjectClass* gObjectClass = G_OBJECT_CLASS(webContextClass);
  
@@ -57,7 +58,7 @@
      s_serviceWorkerNotificationProvider = makeUnique<WebKitNotificationProvider>(&WebNotificationManagerProxy::serviceWorkerManagerSingleton(), nullptr);
 --- a/Source/WebKit/WebProcess/gtk/WebProcessMainGtk.cpp
 +++ b/Source/WebKit/WebProcess/gtk/WebProcessMainGtk.cpp
-@@ -31,8 +31,13 @@
+@@ -31,6 +31,13 @@
  #include "WebProcess.h"
  #include <libintl.h>
  #include <locale.h>
@@ -71,7 +72,7 @@
  
  #if USE(GSTREAMER)
  #include <WebCore/GStreamerCommon.h>
-@@ -56,6 +61,37 @@
+@@ -54,6 +61,38 @@
  namespace WebKit {
  using namespace WebCore;
  
@@ -106,10 +107,11 @@
 +    return LOCALEDIR;
 +#endif
 +}
- 
++
  class WebProcessMainGtk final: public AuxiliaryProcessMainBase<WebProcess> {
  public:
-@@ -82,7 +118,7 @@
+     bool platformInitialize() override
+@@ -79,7 +118,7 @@
          if (!setlocale(LC_ALL, ""))
              g_warning("Locale not supported by C library.\n\tUsing the fallback 'C' locale.");
  
