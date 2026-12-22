@@ -13,26 +13,12 @@ license=('spdx:BSD-3-Clause')
 options=('!lto' '!debug')
 depends=(
   "${MINGW_PACKAGE_PREFIX}-gtk3"
-  "${MINGW_PACKAGE_PREFIX}-nss"
-  "${MINGW_PACKAGE_PREFIX}-libevent"
-  "${MINGW_PACKAGE_PREFIX}-icu"
-  "${MINGW_PACKAGE_PREFIX}-libjpeg-turbo"
-  "${MINGW_PACKAGE_PREFIX}-harfbuzz"
-  "${MINGW_PACKAGE_PREFIX}-fontconfig"
-  "${MINGW_PACKAGE_PREFIX}-freetype"
-  "${MINGW_PACKAGE_PREFIX}-glib2"
-  "${MINGW_PACKAGE_PREFIX}-dbus"
 )
 makedepends=(
   "${MINGW_PACKAGE_PREFIX}-gn"
   "${MINGW_PACKAGE_PREFIX}-cc"
   "${MINGW_PACKAGE_PREFIX}-ninja"
   "${MINGW_PACKAGE_PREFIX}-python"
-  "${MINGW_PACKAGE_PREFIX}-nodejs"
-  "${MINGW_PACKAGE_PREFIX}-gperf"
-  "${MINGW_PACKAGE_PREFIX}-pkgconf"
-  "${MINGW_PACKAGE_PREFIX}-yasm"
-  "${MINGW_PACKAGE_PREFIX}-nasm"
   "git"
 )
 source=("https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${pkgver}.tar.xz")
