@@ -45,12 +45,20 @@ makedepends=(
   "${MINGW_PACKAGE_PREFIX}-rust"
   "${MINGW_PACKAGE_PREFIX}-vulkan-headers"
   "git"
+  "tar"
 )
 source=("https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${pkgver}.tar.xz")
+# Chromium source contains many directory and file symlinks. The MSYS2 makepkg
+# default bsdtar extraction mishandles several of them on Windows, leaving
+# missing parent paths. Use GNU tar explicitly during prepare() instead.
+noextract=("chromium-${pkgver}.tar.xz")
 sha256sums=('10e4991b2c524301fa4979ac2cb9af9fc60a5e4da99050bd092e8336e35ad992')
 
 prepare() {
-  cd "chromium-${pkgver}"
+  # Extract with GNU tar rather than makepkg's default bsdtar. Chromium's
+  # source archive contains symlink-heavy third_party and sysroot trees.
+  tar --no-same-owner --no-same-permissions -xf "${_realname}-${pkgver}.tar.xz"
+  cd "${_realname}-${pkgver}"
 
   # The GTK port is being enabled in source patches in the next iteration.
   # Keep Chromium's platform target as Windows: GTK on Windows uses GDK's
