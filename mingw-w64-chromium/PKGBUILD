@@ -1,0 +1,129 @@
+# Maintainer: tling0001
+
+_realname=chromium
+pkgbase="mingw-w64-${_realname}"
+pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
+pkgver=159.0.8154.112
+pkgrel=1
+pkgdesc="Chromium web browser with a GTK-based desktop integration (mingw-w64)"
+arch=('any')
+mingw_arch=('clang64')
+url="https://www.chromium.org/"
+license=('spdx:BSD-3-Clause')
+options=('!lto' '!debug')
+depends=(
+  "${MINGW_PACKAGE_PREFIX}-gtk3"
+  "${MINGW_PACKAGE_PREFIX}-at-spi2-core"
+  "${MINGW_PACKAGE_PREFIX}-cairo"
+  "${MINGW_PACKAGE_PREFIX}-dbus"
+  "${MINGW_PACKAGE_PREFIX}-fontconfig"
+  "${MINGW_PACKAGE_PREFIX}-freetype"
+  "${MINGW_PACKAGE_PREFIX}-gdk-pixbuf2"
+  "${MINGW_PACKAGE_PREFIX}-glib2"
+  "${MINGW_PACKAGE_PREFIX}-harfbuzz"
+  "${MINGW_PACKAGE_PREFIX}-icu"
+  "${MINGW_PACKAGE_PREFIX}-libepoxy"
+  "${MINGW_PACKAGE_PREFIX}-libevent"
+  "${MINGW_PACKAGE_PREFIX}-libjpeg-turbo"
+  "${MINGW_PACKAGE_PREFIX}-libpng"
+  "${MINGW_PACKAGE_PREFIX}-libxml2"
+  "${MINGW_PACKAGE_PREFIX}-libxslt"
+  "${MINGW_PACKAGE_PREFIX}-nss"
+  "${MINGW_PACKAGE_PREFIX}-opus"
+  "${MINGW_PACKAGE_PREFIX}-pango"
+  "${MINGW_PACKAGE_PREFIX}-re2"
+  "${MINGW_PACKAGE_PREFIX}-snappy"
+  "${MINGW_PACKAGE_PREFIX}-sqlite3"
+  "${MINGW_PACKAGE_PREFIX}-zlib"
+)
+makedepends=(
+  "${MINGW_PACKAGE_PREFIX}-cc"
+  "${MINGW_PACKAGE_PREFIX}-clang"
+  "${MINGW_PACKAGE_PREFIX}-lld"
+  "${MINGW_PACKAGE_PREFIX}-gn"
+  "${MINGW_PACKAGE_PREFIX}-ninja"
+  "${MINGW_PACKAGE_PREFIX}-pkgconf"
+  "${MINGW_PACKAGE_PREFIX}-python"
+  "${MINGW_PACKAGE_PREFIX}-nodejs"
+  "${MINGW_PACKAGE_PREFIX}-gperf"
+  "${MINGW_PACKAGE_PREFIX}-yasm"
+  "${MINGW_PACKAGE_PREFIX}- nasm"
+  "${MINGW_PACKAGE_PREFIX}-java-runtime"
+)
+source=("https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${pkgver}.tar.xz")
+sha256sums=('10e4991b2c524301fa4979ac2cb9af9fc60a5e4da99050bd092e8336e35ad992')
+
+prepare() {
+  cd "chromium-${pkgver}"
+
+  # The GTK port is being enabled in source patches in the next iteration.
+  # Keep Chromium's platform target as Windows: GTK on Windows uses GDK's
+  # Win32 backend; selecting the Linux target would produce an ELF binary.
+  :
+}
+
+build() {
+  cd "chromium-${pkgver}"
+
+  export CC=clang
+  export CXX=clang++
+  export AR=llvm-ar
+  export NM=llvm-nm
+  export RANLIB=llvm-ranlib
+
+  # Initial MinGW/Windows build configuration. GTK's Windows integration
+  # will be wired into Chromium's GN graph by the follow-up port patches.
+  gn gen out/Release --args="
+    is_debug=false
+    is_official_build=false
+    is_component_build=false
+    is_clang=true
+    use_lld=true
+    target_cpu=\"x64\"
+    symbol_level=1
+    treat_warnings_as_errors=false
+    use_custom_libcxx=false
+    use_sysroot=false
+    enable_nacl=false
+    proprietary_codecs=true
+    ffmpeg_branding=\"Chrome\"
+  "
+
+  ninja -C out/Release chrome
+}
+
+package() {
+  cd "chromium-${pkgver}"
+
+  install -Dm755 out/Release/chrome.exe "${pkgdir}${MINGW_PREFIX}/bin/chromium.exe"
+  install -Dm755 out/Release/chrome_crashpad_handler.exe "${pkgdir}${MINGW_PREFIX}/bin/chrome_crashpad_handler.exe"
+
+  install -Dm644 LICENSE "${pkgdir}${MINGW_PREFIX}/share/licenses/${_realname}/LICENSE"
+
+  install -d "${pkgdir}${MINGW_PREFIX}/lib/${_realname}"
+  local _file
+  for _file in chrome_100_percent.pak chrome_200_percent.pak resources.pak v8_context_snapshot.bin; do
+    install -Dm644 "out/Release/${_file}" "${pkgdir}${MINGW_PREFIX}/lib/${_realname}/${_file}"
+  done
+
+  if [[ -d out/Release/locales ]]; then
+    install -d "${pkgdir}${MINGW_PREFIX}/lib/${_realname}/locales"
+    cp -a out/Release/locales/. "${pkgdir}${MINGW_PREFIX}/lib/${_realname}/locales/"
+  fi
+
+  install -d "${pkgdir}${MINGW_PREFIX}/share/applications"
+  cat > "${pkgdir}${MINGW_PREFIX}/share/applications/chromium.desktop" <<'EOF'
+[Desktop Entry]
+Name=Chromium
+Comment=Access the Internet
+Exec=chromium %U
+Terminal=false
+Type=Application
+Icon=chromium
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+EOF
+
+  install -Dm644 chrome/app/theme/chromium/product_logo_48.png \
+    "${pkgdir}${MINGW_PREFIX}/share/icons/hicolor/48x48/apps/chromium.png"
+}
