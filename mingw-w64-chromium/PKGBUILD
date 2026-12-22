@@ -7,48 +7,33 @@ pkgver=159.0.8154.112
 pkgrel=1
 pkgdesc="Chromium web browser; GTK-on-Windows port in progress (mingw-w64)"
 arch=('any')
-mingw_arch=('clang64')
+mingw_arch=('ucrt64' 'clang64' 'clangarm64')
 url="https://www.chromium.org/"
 license=('spdx:BSD-3-Clause')
 options=('!lto' '!debug')
 depends=(
   "${MINGW_PACKAGE_PREFIX}-gtk3"
-  "${MINGW_PACKAGE_PREFIX}-at-spi2-core"
-  "${MINGW_PACKAGE_PREFIX}-cairo"
-  "${MINGW_PACKAGE_PREFIX}-dbus"
+  "${MINGW_PACKAGE_PREFIX}-nss"
+  "${MINGW_PACKAGE_PREFIX}-libevent"
+  "${MINGW_PACKAGE_PREFIX}-icu"
+  "${MINGW_PACKAGE_PREFIX}-libjpeg-turbo"
+  "${MINGW_PACKAGE_PREFIX}-harfbuzz"
   "${MINGW_PACKAGE_PREFIX}-fontconfig"
   "${MINGW_PACKAGE_PREFIX}-freetype"
-  "${MINGW_PACKAGE_PREFIX}-gdk-pixbuf2"
   "${MINGW_PACKAGE_PREFIX}-glib2"
-  "${MINGW_PACKAGE_PREFIX}-harfbuzz"
-  "${MINGW_PACKAGE_PREFIX}-icu"
-  "${MINGW_PACKAGE_PREFIX}-libepoxy"
-  "${MINGW_PACKAGE_PREFIX}-libevent"
-  "${MINGW_PACKAGE_PREFIX}-libjpeg-turbo"
-  "${MINGW_PACKAGE_PREFIX}-libpng"
-  "${MINGW_PACKAGE_PREFIX}-libxml2"
-  "${MINGW_PACKAGE_PREFIX}-libxslt"
-  "${MINGW_PACKAGE_PREFIX}-nss"
-  "${MINGW_PACKAGE_PREFIX}-opus"
-  "${MINGW_PACKAGE_PREFIX}-pango"
-  "${MINGW_PACKAGE_PREFIX}-re2"
-  "${MINGW_PACKAGE_PREFIX}-snappy"
-  "${MINGW_PACKAGE_PREFIX}-sqlite3"
-  "${MINGW_PACKAGE_PREFIX}-zlib"
+  "${MINGW_PACKAGE_PREFIX}-dbus"
 )
 makedepends=(
-  "${MINGW_PACKAGE_PREFIX}-cc"
-  "${MINGW_PACKAGE_PREFIX}-clang"
-  "${MINGW_PACKAGE_PREFIX}-lld"
   "${MINGW_PACKAGE_PREFIX}-gn"
+  "${MINGW_PACKAGE_PREFIX}-cc"
   "${MINGW_PACKAGE_PREFIX}-ninja"
-  "${MINGW_PACKAGE_PREFIX}-pkgconf"
   "${MINGW_PACKAGE_PREFIX}-python"
   "${MINGW_PACKAGE_PREFIX}-nodejs"
   "${MINGW_PACKAGE_PREFIX}-gperf"
+  "${MINGW_PACKAGE_PREFIX}-pkgconf"
   "${MINGW_PACKAGE_PREFIX}-yasm"
   "${MINGW_PACKAGE_PREFIX}-nasm"
-  "${MINGW_PACKAGE_PREFIX}-java-runtime"
+  "git"
 )
 source=("https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${pkgver}.tar.xz")
 sha256sums=('10e4991b2c524301fa4979ac2cb9af9fc60a5e4da99050bd092e8336e35ad992')
