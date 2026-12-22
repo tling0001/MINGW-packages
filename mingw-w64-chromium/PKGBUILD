@@ -16,7 +16,9 @@ depends=(
   # Fontconfig, FreeType, HarfBuzz, ATK, and their supporting libraries.
   "${MINGW_PACKAGE_PREFIX}-gtk3"
 
-  # Chromium runtime libraries enabled by the system-library configuration.
+  # Additional Chromium runtime libraries from the Arch dependency set.
+  # GN must explicitly enable each system-library integration before these
+  # become linked runtime requirements; GTK3 remains the active UI dependency.
   "${MINGW_PACKAGE_PREFIX}-brotli"
   "${MINGW_PACKAGE_PREFIX}-dav1d"
   "${MINGW_PACKAGE_PREFIX}-double-conversion"
