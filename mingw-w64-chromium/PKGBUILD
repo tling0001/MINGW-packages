@@ -47,7 +47,7 @@ makedepends=(
   "${MINGW_PACKAGE_PREFIX}-nodejs"
   "${MINGW_PACKAGE_PREFIX}-gperf"
   "${MINGW_PACKAGE_PREFIX}-yasm"
-  "${MINGW_PACKAGE_PREFIX}- nasm"
+  "${MINGW_PACKAGE_PREFIX}-nasm"
   "${MINGW_PACKAGE_PREFIX}-java-runtime"
 )
 source=("https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${pkgver}.tar.xz")
