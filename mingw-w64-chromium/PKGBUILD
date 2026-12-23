@@ -4,7 +4,7 @@ _realname=chromium
 pkgbase="mingw-w64-${_realname}"
 pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
 pkgver=159.0.8154.112
-pkgrel=6
+pkgrel=7
 pkgdesc="Chromium web browser; GTK-on-Windows port in progress (mingw-w64)"
 arch=('any')
 mingw_arch=('ucrt64' 'clang64' 'clangarm64')
@@ -48,18 +48,16 @@ makedepends=(
   "tar"
 )
 source=("https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${pkgver}.tar.xz")
-# Extract manually with native Windows symlinks. MSYS2's default
-# winsymlinks:deepcopy mode turns links into copies, which breaks Chromium's
-# archive because it contains links to directories and files later in the
-# archive (and creates conflicting directory/file entries on retry).
+# Extract manually using MSYS2's .lnk-based symlink representation. Chromium's
+# archive contains dangling links whose targets occur later in the archive.
 noextract=("chromium-${pkgver}.tar.xz")
 sha256sums=('10e4991b2c524301fa4979ac2cb9af9fc60a5e4da99050bd092e8336e35ad992')
 
 prepare() {
-  # Preserve archive symlinks as real Windows symlinks. Retrying extraction
-  # with MSYS2's default deepcopy mode is unsafe: links become ordinary files
-  # or directories and later archive entries then collide with those copies.
-  MSYS=winsymlinks:nativestrict tar --no-same-owner --no-same-permissions \
+  # MSYS2's lnk mode preserves links without requiring their targets to
+  # exist at extraction time. Do not retry extraction: deepcopy mode can turn
+  # links into ordinary files/directories and cause archive collisions.
+  MSYS=winsymlinks:lnk tar --no-same-owner --no-same-permissions \
     -xf "${_realname}-${pkgver}.tar.xz"
   cd "${_realname}-${pkgver}"
 
