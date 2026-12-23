@@ -4,7 +4,7 @@ _realname=chromium
 pkgbase="mingw-w64-${_realname}"
 pkgname=("${MINGW_PACKAGE_PREFIX}-${_realname}")
 pkgver=159.0.8154.112
-pkgrel=5
+pkgrel=6
 pkgdesc="Chromium web browser; GTK-on-Windows port in progress (mingw-w64)"
 arch=('any')
 mingw_arch=('ucrt64' 'clang64' 'clangarm64')
@@ -45,6 +45,7 @@ makedepends=(
   "${MINGW_PACKAGE_PREFIX}-rust"
   "${MINGW_PACKAGE_PREFIX}-vulkan-headers"
   "git"
+  "tar"
 )
 source=("https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${pkgver}.tar.xz")
 # Extract manually with native Windows symlinks. MSYS2's default
@@ -58,7 +59,7 @@ prepare() {
   # Preserve archive symlinks as real Windows symlinks. Retrying extraction
   # with MSYS2's default deepcopy mode is unsafe: links become ordinary files
   # or directories and later archive entries then collide with those copies.
-  MSYS=winsymlinks:nativestrict bsdtar --no-same-owner --no-same-permissions \
+  MSYS=winsymlinks:nativestrict tar --no-same-owner --no-same-permissions \
     -xf "${_realname}-${pkgver}.tar.xz"
   cd "${_realname}-${pkgver}"
 
